@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import json
 import html
+import importlib.util
+import re
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -433,6 +436,212 @@ SOURCE_TRANSLATIONS = {
     },
 }
 
+DOWNLOADS_DIR = ROOT / "data" / "downloads"
+MANIFEST_PATH = DOWNLOADS_DIR / "manifest.json"
+TRAINING_CATALOG_PATH = ROOT / "data" / "formations-pharma-fr.csv"
+METROPOLITAN_BOUNDS = (41.25, 51.2, -5.2, 9.7)
+
+# Unité comptée pour l'effectif, quand une ligne du fichier n'est pas l'unité naturelle.
+COUNT_UNITS = {
+    "Base de données publique des médicaments (BDPM)": "spécialités",
+    "Eurostat Structural Business Statistics (NACE C21)": "valeurs statistiques",
+    "Eurostat Comext international trade in goods": "valeurs statistiques",
+    "France Compétences RNCP and Répertoire spécifique": "fiches de certification",
+}
+
+# Période couverte par les données, quand elle diffère de la date de téléchargement.
+SOURCE_PERIODS = {
+    "Open Medic (Assurance Maladie)": "millésime 2025",
+    "Parcoursup 2025 applications and admission responses": "session 2025",
+    "Parcoursup 2025 admission proposals by general-baccalaureate subject specialities": "session 2025",
+}
+
+TRAINING_SOURCE_LABELS = {
+    "Parcoursup": ("Parcoursup", "session 2025"),
+    "Campus France": ("Campus France (Licence et Master)", None),
+    "Mon Compte Formation (CPF)": ("Mon Compte Formation (CPF)", None),
+    "InterCarif-Oref": ("InterCarif-Oref (apprentissage)", None),
+    "La bonne alternance": ("La bonne alternance", None),
+}
+
+
+def french_date(value: str) -> str:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")[:10]).strftime("%d/%m/%Y")
+
+
+def repair_mojibake(value: str) -> str:
+    """Undo UTF-8 text that the manifest stored as Windows-1252/Latin-1 (« Ã© » → « é »)."""
+    for encoding in ("cp1252", "latin-1"):
+        try:
+            return value.encode(encoding).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+    return value
+
+
+def count_file_records(path: Path) -> int:
+    """Count observations in a downloaded file: data lines, XML fiches or JSON-stat values."""
+    if path.suffix == ".json":
+        return len(json.loads(path.read_text(encoding="utf-8"))["value"])
+    if path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            (member,) = archive.namelist()
+            with archive.open(member) as handle:
+                if member.lower().endswith(".xml"):
+                    return sum(1 for line in handle if line.strip() == b"<FICHE>")
+                return sum(1 for _ in handle) - 1
+    with path.open("rb") as handle:
+        lines = sum(1 for _ in handle)
+    # Le fichier BDPM n'a pas de ligne d'en-tête.
+    return lines if path.suffix == ".txt" else lines - 1
+
+
+def is_metropolitan(latitude: Any, longitude: Any) -> bool:
+    south, north, west, east = METROPOLITAN_BOUNDS
+    try:
+        latitude, longitude = float(latitude), float(longitude)
+    except (TypeError, ValueError):
+        return False
+    return south <= latitude <= north and west <= longitude <= east
+
+
+def source_provenance(snapshot: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Date and size (effectif) of each catalogue source, from the downloads manifest."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    checked = french_date(manifest["generated_at"])
+    provenance: dict[str, dict[str, Any]] = {}
+    for entry in manifest["datasets"]:
+        name = repair_mojibake(entry["source"])
+        status = entry["status"]
+        record: dict[str, Any] = {"status": status, "count": None, "period": SOURCE_PERIODS.get(name)}
+        if status == "downloaded":
+            path = DOWNLOADS_DIR / entry["file"]
+            record["dateLabel"] = "Téléchargée le"
+            record["date"] = checked
+            if path.suffix == ".json":
+                updated = json.loads(path.read_text(encoding="utf-8")).get("updated")
+                if updated:
+                    record["dateLabel"] = "Mise à jour par le producteur le"
+                    record["date"] = french_date(updated)
+            elif path.suffix == ".zip":
+                with zipfile.ZipFile(path) as archive:
+                    exported = re.search(r"\d{4}-\d{2}-\d{2}", archive.namelist()[0])
+                if exported:
+                    record["dateLabel"] = "Export du"
+                    record["date"] = french_date(exported.group())
+            # Certains gros fichiers ne sont présents qu'en pointeur Git LFS : on garde le
+            # nombre de lignes compté au téléchargement.
+            record["count"] = entry.get("data_rows") or count_file_records(path)
+            record["unit"] = COUNT_UNITS.get(name, "lignes")
+        elif status == "unavailable":
+            record["dateLabel"] = "Accès refusé le"
+            record["date"] = checked
+            record["note"] = f"Non téléchargée (HTTP {entry.get('http_status', '—')}) : effectif non mesuré"
+        else:
+            record["dateLabel"] = "Fiche consultée le"
+            record["date"] = checked
+            record["note"] = "Pas d’export direct téléchargé : effectif non mesuré"
+        provenance[name] = record
+
+    companies = snapshot["companies"]
+    sites = snapshot["sites"]
+    provenance["INSEE Sirene"] = {
+        "status": "extracted",
+        "dateLabel": "Extraction de l’API Recherche d’entreprises le",
+        "date": french_date(snapshot["generatedAt"]),
+        "count": len(companies),
+        "unit": "entreprises",
+        "secondaryCount": len(sites),
+        "secondaryUnit": "établissements",
+        "period": "NAF 21.10Z et 21.20Z",
+    }
+    return provenance
+
+
+def format_count(value: int) -> str:
+    return f"{value:,}".replace(",", "\u202f")
+
+
+def provenance_date_text(item: dict[str, Any]) -> str:
+    text = f'{item["dateLabel"]} {item["date"]}'
+    return f'{text} ({item["period"]})' if item.get("period") else text
+
+
+def provenance_count_text(item: dict[str, Any]) -> str:
+    if item["count"] is None:
+        return item["note"]
+    text = f'{format_count(item["count"])} {item["unit"]}'
+    if item.get("secondaryCount") is not None:
+        text += f' · {format_count(item["secondaryCount"])} {item["secondaryUnit"]}'
+    return text
+
+
+def training_date_text(item: dict[str, Any]) -> str:
+    collected = f'collecte du {item["date"]}' if item["date"] else None
+    return ", ".join(part for part in (item["period"], collected) if part)
+
+
+def located_counts(snapshot: dict[str, Any]) -> tuple[int, int]:
+    """Companies and sites placed on the metropolitan maps (same bounds as the site)."""
+    companies = 0
+    for company in snapshot["companies"]:
+        coordinates = (company.get("siege") or {}).get("coordonnees")
+        if isinstance(coordinates, str) and is_metropolitan(*coordinates.split(",")[:2]):
+            companies += 1
+    sites = sum(
+        1
+        for site in snapshot["sites"]
+        if isinstance(site.get("coordinates"), list)
+        and is_metropolitan(*site["coordinates"][:2])
+    )
+    return companies, sites
+
+
+def load_geographic_module() -> Any:
+    """Reuse the department lookup that builds the site's training map."""
+    path = ROOT / "scripts" / "build-pharma-geographic-analysis.py"
+    spec = importlib.util.spec_from_file_location("pharma_geographic_analysis", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def training_catalog_composition() -> dict[str, Any]:
+    """Offers per source in the multi-source training catalogue shown on the site.
+
+    An offer counts as on the map when it falls inside a metropolitan department,
+    exactly as in data/pharma-training-map.js.
+    """
+    geographic = load_geographic_module()
+    departments = geographic.build_department_index(
+        json.loads(geographic.DEPARTMENTS.read_text(encoding="utf-8"))
+    )
+    catalog = pd.read_csv(TRAINING_CATALOG_PATH, sep=";", dtype=str, encoding="utf-8-sig")
+    located = pd.Series(
+        [
+            geographic.find_department(geographic.training_coordinate(offer), departments)
+            is not None
+            for offer in catalog.fillna("").to_dict(orient="records")
+        ],
+        index=catalog.index,
+    )
+    rows = []
+    for source, group in catalog.groupby("type_offre", sort=False):
+        label, period = TRAINING_SOURCE_LABELS.get(source, (source, None))
+        dates = group["date_collecte"].dropna().unique()
+        rows.append(
+            {
+                "source": label,
+                "date": french_date(max(dates)) if len(dates) else None,
+                "period": period,
+                "count": int(len(group)),
+                "located": int(located[group.index].sum()),
+            }
+        )
+    rows.sort(key=lambda row: row["count"], reverse=True)
+    return {"total": int(len(catalog)), "located": int(located.sum()), "sources": rows}
+
+
 CATALOG_TYPES = {
     "source": "Qualitative nominale",
     "data_url": "Qualitative nominale (URL)",
@@ -666,8 +875,16 @@ def render() -> tuple[str, dict[str, Any]]:
             ],
         )
 
+    provenance = source_provenance(snapshot)
+    missing_provenance = set(catalog["source"]) - provenance.keys()
+    if missing_provenance:
+        raise ValueError(f"Sources absentes du manifeste : {sorted(missing_provenance)}")
+    located_companies, located_sites = located_counts(snapshot)
+    training_catalog = training_catalog_composition()
+
     source_rows = []
     source_details = []
+    provenance_rows = []
     for row in catalog.to_dict(orient="records"):
         unit, variables = SOURCE_NOTES[row["source"]]
         fields = [
@@ -694,11 +911,22 @@ def render() -> tuple[str, dict[str, Any]]:
                 "variables": fields,
                 "statisticsAvailable": False,
                 "statisticsNote": (
-                    "Le dépôt fournit le descriptif de la source, pas son extraction brute. "
+                    "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous "
+                    "restent déduites du descriptif et doivent être vérifiées sur ce fichier."
+                    if provenance[row["source"]]["status"] == "downloaded"
+                    else "Le dépôt fournit le descriptif de la source, pas son extraction brute. "
                     "Les colonnes ci-dessous sont déduites du descriptif et doivent être "
                     "vérifiées sur le fichier téléchargé."
                 ),
+                "provenance": provenance[row["source"]],
             }
+        )
+        provenance_rows.append(
+            [
+                row["source"],
+                provenance_date_text(provenance[row["source"]]),
+                provenance_count_text(provenance[row["source"]]),
+            ]
         )
 
     root_types = {
@@ -733,19 +961,24 @@ def render() -> tuple[str, dict[str, Any]]:
                 "sourceCount": len(catalog),
                 "catalogColumnCount": len(catalog.columns),
                 "primarySourcesPresent": 0,
-                "externalRawFilesPresent": 0,
+                "externalRawFilesPresent": sum(
+                    1 for item in provenance.values() if item["status"] == "downloaded"
+                ),
             },
             "catalog": {
                 "columns": catalog_profiles,
                 "qualityScores": score,
                 "sources": source_details,
             },
+            "trainingCatalog": training_catalog,
             "snapshot": {
                 "generatedAt": snapshot["generatedAt"],
                 "sourceUrl": snapshot["source"],
                 "companyCount": snapshot["companyCount"],
                 "companySiteSearchCount": snapshot["companySiteSearchCount"],
                 "siteCount": snapshot["siteCount"],
+                "locatedCompanyCount": located_companies,
+                "locatedSiteCount": located_sites,
                 "activityTotals": snapshot["activityTotals"],
                 "metadata": root_profiles,
                 "companies": {
@@ -869,6 +1102,31 @@ def render() -> tuple[str, dict[str, Any]]:
         "21.10Z et 21.20Z; les établissements visibles dépendent aussi des coordonnées "
         "disponibles.",
         "",
+        "## Source, date et effectif",
+        "",
+        markdown_table(["Source", "Date", "Effectif"], provenance_rows),
+        "",
+        "La date est celle de la mise à jour publiée par le producteur quand le fichier "
+        "la fournit (Eurostat), sinon celle de l'export ou du téléchargement. L'effectif "
+        "compte les observations du fichier téléchargé ; il n'est pas mesuré pour les "
+        "sources sans export direct.",
+        "",
+        f"Catalogue des formations affiché sur le site : {training_catalog['total']} offres, "
+        f"dont {training_catalog['located']} situées sur la carte.",
+        "",
+        markdown_table(
+            ["Source", "Date", "Offres retenues", "Sur la carte"],
+            [
+                [
+                    item["source"],
+                    training_date_text(item),
+                    str(item["count"]),
+                    str(item["located"]),
+                ]
+                for item in training_catalog["sources"]
+            ],
+        ),
+        "",
         "## Lecture source par source",
         "",
         markdown_table(
@@ -984,8 +1242,9 @@ def render_static_page(analysis: dict[str, Any]) -> str:
             '<dl class="source-meta">'
             f'<div><dt>Nature</dt><dd>{escape(source["dataClass"])}</dd></div>'
             f'<div><dt>Unité d’observation</dt><dd>{escape(source["unitOfObservation"])}</dd></div>'
-            f'<div><dt>Mise à jour</dt><dd>{escape(source["update_frequency"])}</dd></div>'
-            '<div><dt>Statistiques calculées</dt><dd>Données brutes non présentes</dd></div>'
+            f'<div><dt>Date</dt><dd>{escape(provenance_date_text(source["provenance"]))}</dd></div>'
+            f'<div><dt>Effectif</dt><dd>{escape(provenance_count_text(source["provenance"]))}</dd></div>'
+            f'<div><dt>Fréquence de mise à jour</dt><dd>{escape(source["update_frequency"])}</dd></div>'
             "</dl>"
             '<h4 class="eyebrow">Variables décrites et types probables</h4>'
             f'<ul class="variable-list">{variables}</ul>'
@@ -996,6 +1255,26 @@ def render_static_page(analysis: dict[str, Any]) -> str:
             f'<a href="{escape(source["download_or_query_url"])}" target="_blank" rel="noreferrer">Accès aux données ↗</a>'
             "</div></article>"
         )
+
+    provenance_table_rows = "".join(
+        "<tr>"
+        f'<td>{escape(source["source"])}</td>'
+        f'<td>{escape(provenance_date_text(source["provenance"]))}</td>'
+        f'<td>{escape(provenance_count_text(source["provenance"]))}</td>'
+        "</tr>"
+        for source in catalog["sources"]
+    )
+    training = analysis["trainingCatalog"]
+    training_rows = "".join(
+        "<tr>"
+        f'<td>{escape(item["source"])}</td>'
+        f'<td>{escape(training_date_text(item))}</td>'
+        f'<td>{number(item["count"], 0)}</td>'
+        f'<td>{number(item["located"], 0)}</td>'
+        "</tr>"
+        for item in training["sources"]
+    )
+    downloaded = analysis["scope"]["externalRawFilesPresent"]
 
     quality = catalog["qualityScores"]
     generated = datetime.fromisoformat(analysis["generatedAt"]).astimezone(timezone.utc)
@@ -1014,19 +1293,26 @@ def render_static_page(analysis: dict[str, Any]) -> str:
   <body>
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="Pharma France, retour à la carte">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5v25M3.5 16h25" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="2"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M47.5 30.9 51.2 24.3 53.7 23.8 53.7 20.5 56.5 15.4 50.2 14.2 48.2 12.1 44.9 12.1 42.3 10.4 42.4 8.2 39.6 9.4 39.6 7.4 37.6 7.3 35.2 4.3 33.8 4.7 32.7 2.5 28.7 3.8 29.1 8.0 22.8 10.9 22.3 12.1 23.5 12.5 22.0 13.2 17.4 13.0 16.7 10.9 13.9 10.8 16.0 17.4 10.8 18.2 8.6 16.0 2.3 17.9 2.1 19.2 4.4 19.4 3.0 19.2 4.1 20.6 2.3 20.9 3.8 22.5 9.0 23.0 9.0 24.4 10.5 23.4 13.0 25.7 14.5 30.4 17.3 31.5 16.9 35.2 19.6 39.2 17.3 36.4 16.8 41.7 17.8 41.6 14.6 49.5 19.7 53.0 24.8 53.5 25.0 52.4 30.5 55.5 35.3 55.0 35.0 51.2 38.8 48.2 47.8 51.4 53.5 46.8 54.2 44.5 51.3 44.1 51.6 41.2 49.7 38.8 52.1 37.0 50.5 35.1 50.7 31.7 49.3 30.9 46.9 32.6Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M61.4 58.8 61.4 51.6 60.9 53.6 58.3 54.6 58.2 56.9 60.0 61.3Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><g transform="rotate(-35 31 30)" stroke="#105b48" stroke-width="2.2" stroke-linejoin="round"><path d="M21 23H31V37H21A7 7 0 0 1 21 23Z" fill="#fff"/><path d="M31 23H41A7 7 0 0 1 41 37H31Z" fill="#bfe6d3"/><path d="M23 26.5v7M19.5 30h7" stroke="#16745c" stroke-width="2.6" stroke-linecap="round"/></g></svg></span>
         <span class="brand-name">pharma<span>france</span></span>
       </a>
       <nav class="site-navigation" aria-label="Navigation principale">
         <a href="panorama.html">Panorama</a>
-        <a href="index.html">Entreprises</a>
-        <a href="formations.html">Formations</a>
-        <a href="recruteur.html">Recruteur</a>
+        <a href="domaines-sciences-vivant.html">Domaines scientifiques</a>
+        <a href="recruteur.html">Espace recruteur</a>
+        <details class="nav-menu">
+          <summary>Espace étudiant / diplômé <span class="nav-menu-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="nav-menu-panel">
+            <a href="etudiant.html#entreprises">Trouver une entreprise</a>
+            <a href="etudiant.html#formations">Trouver une formation</a>
+          </div>
+        </details>
         <details class="nav-menu">
           <summary>Cartes <span class="nav-menu-chevron" aria-hidden="true">⌄</span></summary>
           <div class="nav-menu-panel">
             <a href="carte-formations.html">Carte complète</a>
-            <a href="domaines-sciences-vivant.html">Domaines scientifiques</a>
+            <a href="index.html">Entreprises</a>
+            <a href="formations.html">Formations</a>
             <a href="repartition.html">Répartition</a>
             <a href="carte-repartition.html">Carte comparative</a>
           </div>
@@ -1044,8 +1330,8 @@ def render_static_page(analysis: dict[str, Any]) -> str:
       <section class="summary-grid" aria-label="Chiffres clés">
         <div class="summary-card"><span class="summary-label">Sources secondaires</span><strong>{len(catalog["sources"])}</strong><span class="summary-detail">cataloguées</span></div>
         <div class="summary-card"><span class="summary-label">Données primaires</span><strong>0</strong><span class="summary-detail">jeu d’enquête dans le dépôt</span></div>
-        <div class="summary-card"><span class="summary-label">Entreprises observées</span><strong>{number(snapshot["companyCount"], 0)}</strong><span class="summary-detail">instantané local</span></div>
-        <div class="summary-card"><span class="summary-label">Établissements observés</span><strong>{number(snapshot["siteCount"], 0)}</strong><span class="summary-detail">instantané local</span></div>
+        <div class="summary-card"><span class="summary-label">Entreprises observées</span><strong>{number(snapshot["companyCount"], 0)}</strong><span class="summary-detail">dont {number(snapshot["locatedCompanyCount"], 0)} situées sur la carte</span></div>
+        <div class="summary-card"><span class="summary-label">Établissements observés</span><strong>{number(snapshot["siteCount"], 0)}</strong><span class="summary-detail">dont {number(snapshot["locatedSiteCount"], 0)} situés sur la carte</span></div>
       </section>
       <section class="method-card" aria-labelledby="method-title">
         <div class="method-heading"><p class="eyebrow">La source d’abord</p><h2 id="method-title">Primaire ou secondaire ?</h2></div>
@@ -1053,6 +1339,19 @@ def render_static_page(analysis: dict[str, Any]) -> str:
           <article><span class="method-tag tag-primary">Primaire · aucune dans ce dépôt</span><p>Donnée recueillie par l’équipe pour sa question : questionnaire, entretien ou observation terrain. Elle est adaptée à l’étude, mais demande du temps et un protocole de collecte.</p></article>
           <article><span class="method-tag tag-secondary">Secondaire · les {len(catalog["sources"])} sources</span><p>Donnée déjà produite par un tiers pour un autre objectif. Son unité, sa période, sa couverture et ses définitions sont celles du producteur.</p></article>
         </div>
+      </section>
+      <section class="snapshot-section" aria-labelledby="provenance-title">
+        <div class="section-heading"><div><p class="eyebrow">Source · date · effectif</p><h2 id="provenance-title">D’où viennent les chiffres ?</h2></div></div>
+        <p class="section-intro">Pour chaque source : la date de la donnée et son effectif. La date est celle de la mise à jour publiée par le producteur quand le fichier l’indique (Eurostat), sinon celle de l’export ou du téléchargement. L’effectif compte les observations des {downloaded} fichiers téléchargés ; il n’est pas mesuré pour les sources sans export direct.</p>
+        <div class="table-wrap"><table><caption class="visually-hidden">Date et effectif de chaque source du catalogue</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">Date</th><th scope="col">Effectif</th></tr></thead>
+          <tbody>{provenance_table_rows}</tbody>
+        </table></div>
+        <div class="stats-block"><div><p class="eyebrow">Utilisé sur le site</p><h3>Catalogue des formations</h3></div><p class="table-note">{number(training["total"], 0)} offres au total, dont {number(training["located"], 0)} situées sur la carte.</p></div>
+        <div class="table-wrap"><table><caption class="visually-hidden">Composition du catalogue des formations par source</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">Date</th><th scope="col">Offres retenues</th><th scope="col">Sur la carte</th></tr></thead>
+          <tbody>{training_rows}<tr><td>Total</td><td></td><td>{number(training["total"], 0)}</td><td>{number(training["located"], 0)}</td></tr></tbody>
+        </table></div>
       </section>
       <section class="snapshot-section" aria-labelledby="catalog-title">
         <div class="section-heading"><div><p class="eyebrow">Catalogue des sources</p><h2 id="catalog-title">Les colonnes du fichier CSV</h2></div></div>

@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-10-22T13:17:03.303168+00:00",
+  "generatedAt": "2026-11-28T08:09:33.498391+00:00",
   "scope": {
-    "sourceCount": 11,
+    "sourceCount": 23,
     "catalogColumnCount": 8,
     "primarySourcesPresent": 0,
-    "externalRawFilesPresent": 0
+    "externalRawFilesPresent": 13
   },
   "catalog": {
     "columns": [
       {
         "column": "source",
         "type": "Qualitative nominale",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 11
+        "unique": 23
       },
       {
         "column": "data_url",
         "type": "Qualitative nominale (URL)",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 11
+        "unique": 23
       },
       {
         "column": "download_or_query_url",
         "type": "Qualitative nominale (URL)",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 11
+        "unique": 23
       },
       {
         "column": "description",
         "type": "Qualitative textuelle",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 11
+        "unique": 23
       },
       {
         "column": "estimated_quality_percent",
         "type": "Quantitative; score entier dans le catalogue (discret), mais estimation subjective",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 9
+        "unique": 14
       },
       {
         "column": "quality_score_basis",
         "type": "Qualitative textuelle",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 11
+        "unique": 23
       },
       {
         "column": "update_frequency",
         "type": "Qualitative catégorielle / temporelle",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 11
+        "unique": 23
       },
       {
         "column": "limitations",
         "type": "Qualitative textuelle",
-        "n": 11,
+        "n": 23,
         "missing": 0,
         "missing_pct": 0.0,
-        "unique": 11
+        "unique": 23
       }
     ],
     "qualityScores": {
-      "n": 11,
-      "mean": 85.36363636363636,
-      "median": 87.0,
+      "n": 23,
+      "mean": 83.95652173913044,
+      "median": 88.0,
       "q1": 81.5,
-      "q3": 91.0,
-      "min": 72.0,
-      "max": 94.0,
-      "variance": 48.95867768595041,
-      "std": 6.9970477835977665
+      "q3": 92.0,
+      "min": 48.0,
+      "max": 95.0,
+      "variance": 148.12854442344047,
+      "std": 12.170807057193885
     },
     "sources": [
       {
@@ -147,7 +147,17 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "extracted",
+          "dateLabel": "Extraction de l’API Recherche d’entreprises le",
+          "date": "18/10/2026",
+          "count": 789,
+          "unit": "entreprises",
+          "secondaryCount": 604,
+          "secondaryUnit": "établissements",
+          "period": "NAF 21.10Z et 21.20Z"
+        }
       },
       {
         "source": "Base de données publique des médicaments (BDPM)",
@@ -193,7 +203,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 15883,
+          "period": null,
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "spécialités"
+        }
       },
       {
         "source": "Open Medic (Assurance Maladie)",
@@ -245,7 +263,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 1873062,
+          "period": "millésime 2025",
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
       },
       {
         "source": "Medic'AM (Assurance Maladie)",
@@ -291,7 +317,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
       },
       {
         "source": "Eurostat Structural Business Statistics (NACE C21)",
@@ -337,7 +371,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 191,
+          "period": null,
+          "dateLabel": "Mise à jour par le producteur le",
+          "date": "30/09/2026",
+          "unit": "valeurs statistiques"
+        }
       },
       {
         "source": "EMA EudraGMDP",
@@ -377,7 +419,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
       },
       {
         "source": "EU Clinical Trials Information System (CTIS)",
@@ -423,7 +473,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
       },
       {
         "source": "Eurostat Comext international trade in goods",
@@ -463,7 +521,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 1968,
+          "period": null,
+          "dateLabel": "Mise à jour par le producteur le",
+          "date": "16/10/2026",
+          "unit": "valeurs statistiques"
+        }
       },
       {
         "source": "French public procurement data (DECP)",
@@ -509,7 +575,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
       },
       {
         "source": "ANSM medicine availability and shortages",
@@ -549,7 +623,15 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
       },
       {
         "source": "European Patent Office Espacenet",
@@ -595,7 +677,662 @@
           }
         ],
         "statisticsAvailable": false,
-        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé."
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
+      },
+      {
+        "source": "SIES student enrolments by higher-education institution (excluding university-CPGE double registrations)",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-statistiques-sur-les-effectifs-d-etudiants-inscrits-par-etablissement-hcp/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-statistiques-sur-les-effectifs-d-etudiants-inscrits-par-etablissement-hcp/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Statistiques annuelles du SIES sur les inscriptions effectives par établissement, formation, discipline et territoire.",
+        "estimated_quality_percent": 95,
+        "quality_score_basis": "Practical estimate based on official SIES statistics, long time coverage, detailed institution/discipline/geography dimensions, Open Licence 2.0 and verified CSV export; not a publisher-provided score.",
+        "update_frequency": "Annuelle; la dernière année publiée varie selon l'indicateur.",
+        "limitations": "Couvre les établissements publics du champ ministériel, pas toutes les écoles privées. Certains indicateurs excluent les doubles inscriptions université-CPGE.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Établissement × année universitaire × formation ou discipline",
+        "variables": [
+          {
+            "name": "Année universitaire",
+            "type": "Temporelle",
+            "description": "Millésime des inscriptions.",
+            "category": "temporal"
+          },
+          {
+            "name": "Établissement / UAI",
+            "type": "Qualitative nominale",
+            "description": "Établissement et identifiant administratif.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Diplôme / discipline",
+            "type": "Qualitatives nominales",
+            "description": "Formation ou discipline agrégée.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Effectif inscrit",
+            "type": "Quantitative discrète",
+            "description": "Nombre d'étudiants inscrits dans la cellule.",
+            "category": "discrete"
+          },
+          {
+            "name": "Sexe / origine du bac / géographie",
+            "type": "Qualitatives",
+            "description": "Ventilations agrégées selon les champs disponibles.",
+            "category": "qualitative"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 2854,
+          "period": null,
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "SIES Atlas regional higher-education enrolments (aggregable dataset)",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-atlas_regional-effectifs-d-etudiants-inscrits_agregeables/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-atlas_regional-effectifs-d-etudiants-inscrits_agregeables/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Effectifs étudiants agrégés à la commune et ventilables selon les regroupements de formation et le secteur.",
+        "estimated_quality_percent": 93,
+        "quality_score_basis": "Practical estimate based on ministry provenance, commune-level geography, documented aggregation-ready records, open licensing and verified CSV export; not a publisher-provided score.",
+        "update_frequency": "Mise à jour selon les nouvelles éditions de l'Atlas régional.",
+        "limitations": "Les cellules sont agrégées et certains regroupements peuvent se chevaucher; respecter les définitions avant de sommer.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Commune × année universitaire × regroupement de formation",
+        "variables": [
+          {
+            "name": "Commune / département / académie / région",
+            "type": "Qualitatives nominales",
+            "description": "Localisation agrégée des effectifs.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Année universitaire",
+            "type": "Temporelle",
+            "description": "Millésime des inscriptions.",
+            "category": "temporal"
+          },
+          {
+            "name": "Regroupement de formation / secteur",
+            "type": "Qualitatives nominales",
+            "description": "Nomenclature de formation et secteur d'établissement.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Effectif étudiant",
+            "type": "Quantitative discrète",
+            "description": "Nombre d'étudiants compté dans la cellule.",
+            "category": "discrete"
+          },
+          {
+            "name": "Sexe",
+            "type": "Qualitative nominale",
+            "description": "Ventilation agrégée, selon les champs publiés.",
+            "category": "qualitative"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 165064,
+          "period": null,
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "SIES directory of principal higher-education institutions",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-principaux-etablissements-enseignement-superieur/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-principaux-etablissements-enseignement-superieur/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Répertoire ministériel des principaux établissements avec types, identifiants, localisation et informations d'inscription ou de recherche disponibles.",
+        "estimated_quality_percent": 88,
+        "quality_score_basis": "Practical estimate based on official ministry provenance, identifiers, location/type fields and verified CSV export; score is reduced for the limited institution scope and older modification date; not a publisher-provided score.",
+        "update_frequency": "Mise à jour périodique; métadonnées consultées modifiées en février 2025.",
+        "limitations": "Ne couvre pas nécessairement les établissements composantes des établissements publics expérimentaux; ce n'est pas un inventaire complet de tous les campus ou formations.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Établissement principal",
+        "variables": [
+          {
+            "name": "UAI / type / secteur",
+            "type": "Qualitatives nominales",
+            "description": "Identifiants et catégories d'établissement.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Adresse / commune / académie / région",
+            "type": "Qualitatives textuelles ou nominales",
+            "description": "Localisation administrative.",
+            "category": "text"
+          },
+          {
+            "name": "Latitude / longitude",
+            "type": "Quantitatives continues",
+            "description": "Coordonnées géographiques, si disponibles.",
+            "category": "continuous"
+          },
+          {
+            "name": "Inscriptions par année",
+            "type": "Quantitatives discrètes",
+            "description": "Effectifs éventuels fournis par le répertoire.",
+            "category": "discrete"
+          },
+          {
+            "name": "Champ de recherche",
+            "type": "Qualitative nominale",
+            "description": "Champ ou périmètre associé à l'établissement.",
+            "category": "qualitative"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 245,
+          "period": null,
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "Parcoursup 2025 applications and admission responses",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-parcoursup/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Statistiques agrégées de la campagne Parcoursup 2025 par formation : vœux, propositions, admissions et profils des admis.",
+        "estimated_quality_percent": 95,
+        "quality_score_basis": "Practical estimate based on official ministry publication, programme-level geography and admission indicators, open licensing, detailed documentation and verified CSV export; not a publisher-provided score.",
+        "update_frequency": "Annuelle; métadonnées 2025 mises à jour en mars 2026.",
+        "limitations": "Les admissions ne sont pas des inscriptions constatées ni des visiteurs de salons. Le jeu standard exclut l'apprentissage et ne fournit pas de parcours individuels.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Formation Parcoursup × campagne 2025",
+        "variables": [
+          {
+            "name": "Formation / établissement / ville / académie",
+            "type": "Qualitatives nominales",
+            "description": "Clés descriptives et géographiques de la formation.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Vœux / propositions / admissions",
+            "type": "Quantitatives discrètes",
+            "description": "Comptages d'actions agrégés par formation.",
+            "category": "discrete"
+          },
+          {
+            "name": "Profil des admis / académie d'origine",
+            "type": "Qualitative ou quantitative continue",
+            "description": "Catégories et proportions publiées pour les candidats admis.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Campagne",
+            "type": "Temporelle",
+            "description": "Campagne Parcoursup 2025.",
+            "category": "temporal"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 14252,
+          "period": "session 2025",
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "Parcoursup 2025 admission proposals by general-baccalaureate subject specialities",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-parcoursup-enseignements-de-specialite-bacheliers-generaux-3/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-enseignements-de-specialite-bacheliers-generaux-3/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Vœux, propositions et acceptations Parcoursup 2025 rapprochés des spécialités du baccalauréat général.",
+        "estimated_quality_percent": 88,
+        "quality_score_basis": "Practical estimate based on official ministry data, direct subject-speciality and admission measures, documented scope and verified CSV export; not a publisher-provided score.",
+        "update_frequency": "Annuelle; métadonnées 2025 mises à jour en mai 2026.",
+        "limitations": "Couvre les candidats au bac général selon des regroupements de formation; ne décrit ni tous les étudiants inscrits ni leurs parcours individuels.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Formation × combinaison de spécialités du bac général × campagne",
+        "variables": [
+          {
+            "name": "Spécialité ou combinaison de spécialités",
+            "type": "Qualitative nominale",
+            "description": "Enseignements de spécialité du bac général.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Formation / regroupement",
+            "type": "Qualitative nominale",
+            "description": "Formation agrégée à laquelle se rapporte l'indicateur.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Vœux / propositions / acceptations",
+            "type": "Quantitatives discrètes",
+            "description": "Comptages agrégés par spécialité et formation.",
+            "category": "discrete"
+          },
+          {
+            "name": "Année du bac",
+            "type": "Temporelle",
+            "description": "Année de cohorte des candidats.",
+            "category": "temporal"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 17211,
+          "period": "session 2025",
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "SIES international and foreign student enrolments by origin",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-etrangers-france/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-effectifs-d-etudiants-etrangers-france/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Effectifs annuels d'étudiants étrangers ou en mobilité, ventilés par nationalité/zone géographique et grandes catégories de formation et de territoire.",
+        "estimated_quality_percent": 90,
+        "quality_score_basis": "Practical estimate based on official ministry statistics, explicit nationality/origin and geography fields, recurring releases, Open Licence 2.0 and verified CSV export; not a publisher-provided score.",
+        "update_frequency": "Annuelle; métadonnées consultées mises à jour en mars 2026.",
+        "limitations": "Les origines sont des catégories agrégées, distinctes du domicile ou d'un parcours individuel; le niveau de détail est inférieur aux tables d'inscriptions par établissement.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Origine géographique × région × type de formation × année",
+        "variables": [
+          {
+            "name": "Nationalité / zone géographique d'origine",
+            "type": "Qualitatives nominales",
+            "description": "Origines publiées sous forme de catégories agrégées.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Région / type de formation",
+            "type": "Qualitatives nominales",
+            "description": "Niveaux géographiques et catégories d'étude disponibles.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Année universitaire",
+            "type": "Temporelle",
+            "description": "Millésime des inscriptions.",
+            "category": "temporal"
+          },
+          {
+            "name": "Effectif",
+            "type": "Quantitative discrète",
+            "description": "Nombre d'étudiants dans l'agrégat.",
+            "category": "discrete"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 2353,
+          "period": null,
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "InserSup graduate employment outcomes",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Insertion professionnelle des diplômés du supérieur par diplôme, discipline, cohorte et territoire, avec taux d'emploi et indicateurs salariaux.",
+        "estimated_quality_percent": 92,
+        "quality_score_basis": "Practical estimate based on official SIES statistical production, diploma/discipline detail, repeated employment and salary indicators, open licence and verified CSV export; not a publisher-provided score.",
+        "update_frequency": "Mise à jour périodique; métadonnées consultées mises à jour en juillet 2026.",
+        "limitations": "Mesure les résultats des diplômés, pas la demande des employeurs. Vérifier les champs couverts, les tailles de cohortes et les règles de secret statistique.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Diplôme × établissement × cohorte × indicateur d'insertion",
+        "variables": [
+          {
+            "name": "Diplôme / discipline / établissement",
+            "type": "Qualitatives nominales",
+            "description": "Dimensions de diplôme et de formation.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Cohorte / durée après diplôme",
+            "type": "Temporelles",
+            "description": "Année de sortie et horizon de mesure de l'insertion.",
+            "category": "temporal"
+          },
+          {
+            "name": "Région / académie / sexe / nationalité",
+            "type": "Qualitatives nominales",
+            "description": "Ventilations disponibles selon la taille et le champ.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Taux d'emploi",
+            "type": "Quantitative continue",
+            "description": "Proportion de diplômés en emploi, selon la définition publiée.",
+            "category": "continuous"
+          },
+          {
+            "name": "Salaire",
+            "type": "Quantitative continue",
+            "description": "Mesure salariale et quantiles publiés.",
+            "category": "continuous"
+          },
+          {
+            "name": "Effectif",
+            "type": "Quantitative discrète",
+            "description": "Taille de cohorte ou d'agrégat, si publiée.",
+            "category": "discrete"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 1036781,
+          "period": null,
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "SIES new doctoral enrolments by doctoral school and origin of prior diploma",
+        "data_url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-nouveaux-inscrits-doctorat-diplome-de-plus-haut-niveau-france-etranger/",
+        "download_or_query_url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-nouveaux-inscrits-doctorat-diplome-de-plus-haut-niveau-france-etranger/exports/csv?lang=fr&timezone=Europe%2FParis",
+        "description": "Nouveaux inscrits en doctorat par école doctorale et origine du diplôme le plus élevé obtenu précédemment.",
+        "estimated_quality_percent": 83,
+        "quality_score_basis": "Practical estimate based on official ministry statistics, doctoral-school and prior-diploma-origin dimensions, open licensing and verified CSV export; score reflects the narrower population and older release; not a publisher-provided score.",
+        "update_frequency": "Publication annuelle ou périodique; métadonnées consultées modifiées en juillet 2025.",
+        "limitations": "Le pays ou continent est celui d'obtention du diplôme antérieur, pas la nationalité ou le domicile; le champ est limité aux entrants en doctorat.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "École doctorale × année × origine du diplôme antérieur",
+        "variables": [
+          {
+            "name": "École doctorale / type de diplôme antérieur",
+            "type": "Qualitatives nominales",
+            "description": "École d'inscription et catégorie du diplôme antérieur.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Pays / continent d'obtention du diplôme",
+            "type": "Qualitative nominale",
+            "description": "Origine géographique du diplôme, pas nationalité.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Année",
+            "type": "Temporelle",
+            "description": "Année d'inscription en doctorat.",
+            "category": "temporal"
+          },
+          {
+            "name": "Nouveaux inscrits",
+            "type": "Quantitative discrète",
+            "description": "Nombre agrégé de nouveaux doctorants.",
+            "category": "discrete"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 4252,
+          "period": null,
+          "dateLabel": "Téléchargée le",
+          "date": "23/10/2026",
+          "unit": "lignes"
+        }
+      },
+      {
+        "source": "France Compétences RNCP and Répertoire spécifique",
+        "data_url": "https://www.data.gouv.fr/datasets/repertoire-national-des-certifications-professionnelles-et-repertoire-specifique/",
+        "download_or_query_url": "https://static.data.gouv.fr/resources/repertoire-national-des-certifications-professionnelles-et-repertoire-specifique/20261022-020116/export-fiches-rncp-v4-1-2026-10-22.zip",
+        "description": "Référentiels officiels RNCP et RS des certifications, niveaux, compétences, domaines professionnels et métiers associés.",
+        "estimated_quality_percent": 90,
+        "quality_score_basis": "Practical estimate based on national certification authority, structured professional levels and occupational fields, downloadable ZIP snapshot and official documentation; not a publisher-provided score.",
+        "update_frequency": "Révisions fréquentes; exporter un nouvel instantané depuis data.gouv.fr pour actualiser le fichier.",
+        "limitations": "Décrit des certifications et non les établissements qui les dispensent, les effectifs d'étudiants ou les diplômés. L'archive référencée est un instantané daté.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Certification professionnelle ou fiche de certification",
+        "variables": [
+          {
+            "name": "Code RNCP / RS",
+            "type": "Qualitative nominale",
+            "description": "Identifiant de la certification.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Intitulé / métier / domaine / bloc de compétences",
+            "type": "Qualitatives textuelles ou nominales",
+            "description": "Description de la certification et des compétences.",
+            "category": "text"
+          },
+          {
+            "name": "Niveau de certification",
+            "type": "Qualitative ordinale",
+            "description": "Niveau de qualification, catégorie ordonnée.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Dates de validité",
+            "type": "Temporelles",
+            "description": "Dates d'enregistrement et d'échéance.",
+            "category": "temporal"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le fichier est présent dans data/downloads, mais les colonnes ci-dessous restent déduites du descriptif et doivent être vérifiées sur ce fichier.",
+        "provenance": {
+          "status": "downloaded",
+          "count": 25786,
+          "period": null,
+          "dateLabel": "Export du",
+          "date": "22/10/2026",
+          "unit": "fiches de certification"
+        }
+      },
+      {
+        "source": "Onisep Idéo initial training catalogue",
+        "data_url": "https://www.data.gouv.fr/datasets/ideo-formations-initiales-en-france/",
+        "download_or_query_url": "https://api.opendata.onisep.fr/downloads/5fa591127f501/5fa591127f501.csv",
+        "description": "Catalogue Idéo des formations initiales, diplômes, niveaux de sortie et domaines/spécialités, utile pour repérer les offres spécialisées.",
+        "estimated_quality_percent": 78,
+        "quality_score_basis": "Practical estimate based on the national careers and education information publisher, broad programme and speciality coverage, documented ODbL data and listed CSV export; score is reduced because the direct export returned HTTP 403 during verification; not a publisher-provided score.",
+        "update_frequency": "Mises à jour fréquentes annoncées par l'éditeur; vérifier le schéma de chaque export.",
+        "limitations": "Une offre de formation ne fournit pas les effectifs inscrits ni la fréquentation d'un salon. L'URL CSV directe a renvoyé HTTP 403 lors de la vérification; accès à confirmer.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Formation initiale",
+        "variables": [
+          {
+            "name": "Formation / diplôme",
+            "type": "Qualitatives textuelles ou nominales",
+            "description": "Intitulé du parcours et diplôme préparé.",
+            "category": "text"
+          },
+          {
+            "name": "Spécialité NSF / domaine Onisep",
+            "type": "Qualitatives nominales",
+            "description": "Nomenclatures thématiques et de spécialité.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Niveau de sortie",
+            "type": "Qualitative ordinale",
+            "description": "Niveau indicatif associé à la formation.",
+            "category": "qualitative"
+          },
+          {
+            "name": "Durée",
+            "type": "Quantitative discrète ou continue",
+            "description": "Durée publiée, selon l'unité du fichier.",
+            "category": "continuous"
+          },
+          {
+            "name": "Code RNCP",
+            "type": "Qualitative nominale",
+            "description": "Lien de nomenclature vers une certification.",
+            "category": "qualitative"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "unavailable",
+          "count": null,
+          "period": null,
+          "dateLabel": "Accès refusé le",
+          "date": "23/10/2026",
+          "note": "Non téléchargée (HTTP 403) : effectif non mesuré"
+        }
+      },
+      {
+        "source": "L'Étudiant student and recruitment fairs calendar",
+        "data_url": "https://www.letudiant.fr/etudes/salons.html",
+        "download_or_query_url": "https://www.letudiant.fr/etudes/salons.html",
+        "description": "Calendrier éditorial de salons étudiants et de recrutement, avec dates, villes et thèmes annoncés.",
+        "estimated_quality_percent": 52,
+        "quality_score_basis": "Practical estimate based on a specialist organiser's current event listings and topical programme descriptions; score is reduced because no open structured export or attendance dataset was identified; not a publisher-provided score.",
+        "update_frequency": "Les événements sont publiés et modifiés au fil de la saison.",
+        "limitations": "Pas d'export ouvert stable ou de fréquentation observée identifiés. Le public annoncé ne permet pas de déduire le profil réel des visiteurs ou la composition des exposants.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Salon ou événement",
+        "variables": [
+          {
+            "name": "Nom / thème / ville",
+            "type": "Qualitatives textuelles ou nominales",
+            "description": "Descriptif de l'événement et localisation.",
+            "category": "text"
+          },
+          {
+            "name": "Date",
+            "type": "Temporelle",
+            "description": "Date ou période de tenue du salon.",
+            "category": "temporal"
+          },
+          {
+            "name": "Nombre et profil des visiteurs",
+            "type": "Non documentés",
+            "description": "Aucun export ouvert de fréquentation observée identifié.",
+            "category": "text"
+          },
+          {
+            "name": "Exposants",
+            "type": "Qualitative textuelle, si publiée",
+            "description": "Liste susceptible d'être disponible sur la page de chaque événement.",
+            "category": "text"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
+      },
+      {
+        "source": "France Travail Mes événements emploi calendar",
+        "data_url": "https://mesevenementsemploi.francetravail.fr/mes-evenements-emploi/evenements",
+        "download_or_query_url": "https://mesevenementsemploi.francetravail.fr/mes-evenements-emploi/evenements",
+        "description": "Calendrier France Travail de salons, forums, job datings et événements d'emploi ou de formation.",
+        "estimated_quality_percent": 48,
+        "quality_score_basis": "Practical estimate based on official employment-service provenance and direct relevance to job-fair discovery; score is reduced because the calendar is interactive, no bulk static export was identified and visitor profiles are absent; not a publisher-provided score.",
+        "update_frequency": "Calendrier interactif évolutif selon les événements publiés.",
+        "limitations": "Aucun export statique groupé ni historique de fréquentation identifié; les événements ne comportent pas de profil ouvert comparable de leurs participants.",
+        "dataClass": "Secondaire",
+        "unitOfObservation": "Événement emploi, formation ou recrutement",
+        "variables": [
+          {
+            "name": "Intitulé / type / commune / organisateur",
+            "type": "Qualitatives textuelles ou nominales",
+            "description": "Description et localisation de l'événement.",
+            "category": "text"
+          },
+          {
+            "name": "Date",
+            "type": "Temporelle",
+            "description": "Date de l'événement à venir.",
+            "category": "temporal"
+          },
+          {
+            "name": "Nombre et profil des participants",
+            "type": "Non documentés",
+            "description": "Aucun export historique ouvert de fréquentation identifié.",
+            "category": "text"
+          }
+        ],
+        "statisticsAvailable": false,
+        "statisticsNote": "Le dépôt fournit le descriptif de la source, pas son extraction brute. Les colonnes ci-dessous sont déduites du descriptif et doivent être vérifiées sur le fichier téléchargé.",
+        "provenance": {
+          "status": "not_direct_export",
+          "count": null,
+          "period": null,
+          "dateLabel": "Fiche consultée le",
+          "date": "23/10/2026",
+          "note": "Pas d’export direct téléchargé : effectif non mesuré"
+        }
+      }
+    ]
+  },
+  "trainingCatalog": {
+    "total": 2435,
+    "located": 1999,
+    "sources": [
+      {
+        "source": "Parcoursup",
+        "date": null,
+        "period": "session 2025",
+        "count": 1202,
+        "located": 1155
+      },
+      {
+        "source": "Campus France (Licence et Master)",
+        "date": "23/10/2026",
+        "period": null,
+        "count": 687,
+        "located": 667
+      },
+      {
+        "source": "Mon Compte Formation (CPF)",
+        "date": "23/10/2026",
+        "period": null,
+        "count": 230,
+        "located": 0
+      },
+      {
+        "source": "InterCarif-Oref (apprentissage)",
+        "date": "23/10/2026",
+        "period": null,
+        "count": 224,
+        "located": 93
+      },
+      {
+        "source": "La bonne alternance",
+        "date": "23/10/2026",
+        "period": null,
+        "count": 92,
+        "located": 84
       }
     ]
   },
@@ -605,6 +1342,8 @@
     "companyCount": 789,
     "companySiteSearchCount": 789,
     "siteCount": 604,
+    "locatedCompanyCount": 450,
+    "locatedSiteCount": 600,
     "activityTotals": {
       "21.10Z": 230,
       "21.20Z": 559
