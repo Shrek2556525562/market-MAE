@@ -11,6 +11,7 @@
     <title>Formations &amp; forums pharma — Pharma France</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="formations.css">
+    <link rel="stylesheet" href="training-filters.css">
   </head>
   <body>
     <header class="topbar">
@@ -48,15 +49,15 @@
 
         <section class="stats-card">
           <div>
-            <p class="stat-label">Formations géolocalisées</p>
-            <strong id="course-count" class="stat-number">331</strong>
+            <p class="stat-label">Formations au catalogue</p>
+            <strong id="course-count" class="stat-number">2 435</strong>
           </div>
           <span class="stat-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M3 9.2 12 4l9 5.2-9 5.2L3 9.2ZM6.5 11.3v5.1c3.4 2.7 7.6 2.7 11 0v-5.1M21 9.2v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-          <p id="course-caption" class="stats-caption">Parcoursup 2025 · données locales</p>
+          <p id="course-caption" class="stats-caption">dont 1 999 situées sur la carte · catalogue multi-sources</p>
         </section>
 
         <label class="search-box" for="course-search">
@@ -67,23 +68,25 @@
           <input id="course-search" type="search" placeholder="Rechercher une formation ou une ville…" autocomplete="off">
         </label>
 
+        <div id="course-domain-filter" class="training-filter-slot"></div>
+
         <section class="filter-section" aria-labelledby="layers-title">
           <h2 id="layers-title">Couches de la carte</h2>
           <label class="filter-option">
             <input id="show-training" type="checkbox" checked>
             <span class="filter-swatch swatch-training" aria-hidden="true"></span>
             <span class="filter-copy">
-              <strong>Formations pharma &amp; biotech</strong>
-              <small>Parcoursup 2025 · repérage par intitulé</small>
+              <strong>Formations pharma &amp; sciences du vivant</strong>
+              <small>Catalogue multi-sources</small>
             </span>
-            <span id="visible-course-count" class="filter-count">331</span>
+            <span id="visible-course-count" class="filter-count">1 999</span>
           </label>
           <label class="filter-option">
             <input id="show-companies" type="checkbox">
             <span class="filter-swatch swatch-api" aria-hidden="true"></span>
             <span class="filter-copy">
               <strong>Entreprises pharmaceutiques</strong>
-              <small>NAF 21.10Z et 21.20Z</small>
+              <small id="company-caption">789 entreprises, dont 450 situées sur la carte</small>
             </span>
             <span id="company-count" class="filter-count">450</span>
           </label>
@@ -92,7 +95,7 @@
             <span class="filter-swatch swatch-sites" aria-hidden="true"></span>
             <span class="filter-copy">
               <strong>Sites industriels</strong>
-              <small>Établissements actifs géolocalisés</small>
+              <small id="site-caption">604 sites, dont 600 situés sur la carte</small>
             </span>
             <span id="site-count" class="filter-count">600</span>
           </label>
@@ -101,7 +104,7 @@
         <section class="company-section" aria-labelledby="course-title">
           <div class="section-title-row">
             <h2 id="course-title">Formations repérées</h2>
-            <span id="visible-count" class="result-count">331</span>
+            <span id="visible-count" class="result-count">1 999</span>
           </div>
           <div id="course-list" class="company-list" aria-live="polite">
             <div class="list-state">Données disponibles hors ligne.</div>
@@ -130,7 +133,7 @@
         <div class="map-heading">
           <span class="map-heading-label">France métropolitaine</span>
           <span class="map-heading-divider" aria-hidden="true"></span>
-          <span id="map-result-count">331 points affichés</span>
+          <span id="map-result-count">1 999 points affichés</span>
         </div>
         <div class="map-controls">
           <button id="zoom-france" class="map-control map-control-wide" type="button">
@@ -158,6 +161,8 @@
     </main>
 
     <script src="data/pharma-static-data.js" defer></script>
+    <script src="data/pharma-training-map.js" defer></script>
+    <script src="training-catalog.js" defer></script>
     <script src="static-map.js" defer></script>
     <script src="formations.js" defer></script>
   </body>

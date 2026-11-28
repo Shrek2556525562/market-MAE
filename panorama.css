@@ -35,6 +35,7 @@
 
 .panorama-stats {
   display: grid;
+  flex: 0 0 auto;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0 20px 14px;
   overflow: hidden;
@@ -68,6 +69,15 @@
   color: #75827c;
   font-size: 9px;
   font-weight: 600;
+}
+
+.panorama-stat small {
+  color: #8b9791;
+  font-size: 8px;
+}
+
+.panorama-stat small b {
+  color: #254e40;
 }
 
 .panorama-search {
@@ -691,6 +701,10 @@
 
   .panorama-stat span {
     font-size: 7px;
+  }
+
+  .panorama-stat small {
+    display: none;
   }
 
   .panorama-sidebar .panorama-search {

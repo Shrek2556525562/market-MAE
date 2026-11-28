@@ -1,4 +1,5 @@
 const snapshot = window.PHARMA_STATIC_DATA;
+const LIST_PAGE_SIZE = 100;
 const courses = new Map();
 const companies = new Map();
 const sites = new Map();
@@ -19,6 +20,8 @@ const mapResultCount = document.querySelector("#map-result-count");
 const showTrainingInput = document.querySelector("#show-training");
 const showCompaniesInput = document.querySelector("#show-companies");
 const showSitesInput = document.querySelector("#show-sites");
+let domainFilter;
+let listLimit = LIST_PAGE_SIZE;
 const map = window.PharmaMap.create(
   document.querySelector("#map"),
   document.querySelector("#map-popup"),
@@ -27,16 +30,11 @@ const map = window.PharmaMap.create(
 
 function getVisibleCourses() {
   const query = courseSearch.value.trim().toLocaleLowerCase("fr");
-  return [...courses.values()].filter((course) =>
-    [
-      course.title,
-      course.institution,
-      course.city,
-      course.region,
-    ]
-      .join(" ")
-      .toLocaleLowerCase("fr")
-      .includes(query),
+  const domains = domainFilter.selected();
+  return [...courses.values()].filter(
+    (course) =>
+      domains.has(course.domain) &&
+      (!query || window.TrainingCatalog.searchText(course).includes(query)),
   );
 }
 
@@ -46,7 +44,7 @@ function createCourseRow(course) {
   button.type = "button";
   button.setAttribute(
     "aria-label",
-    `${course.title}, ${course.institution}, ${course.city}`,
+    `${course.name}, ${course.institution}, ${course.city}`,
   );
 
   const avatar = document.createElement("span");
@@ -58,11 +56,13 @@ function createCourseRow(course) {
   copy.className = "ecosystem-course-row-copy";
 
   const title = document.createElement("strong");
-  title.textContent = course.title;
+  title.textContent = course.name;
   copy.append(title);
 
   const location = document.createElement("small");
-  location.textContent = `${course.institution} · ${course.city}`;
+  location.textContent = [course.institution, course.city, course.domain]
+    .filter(Boolean)
+    .join(" · ");
   copy.append(location);
   button.append(copy);
 
@@ -101,8 +101,20 @@ function updateView() {
     courseList.append(emptyState);
   } else {
     const fragment = document.createDocumentFragment();
-    for (const course of visibleCourses) {
+    for (const course of visibleCourses.slice(0, listLimit)) {
       fragment.append(createCourseRow(course));
+    }
+    const remaining = visibleCourses.length - listLimit;
+    if (remaining > 0) {
+      const showMore = document.createElement("button");
+      showMore.type = "button";
+      showMore.className = "list-state list-more";
+      showMore.textContent = `Afficher plus (${remaining.toLocaleString("fr-FR")} restantes)`;
+      showMore.addEventListener("click", () => {
+        listLimit += LIST_PAGE_SIZE;
+        updateView();
+      });
+      fragment.append(showMore);
     }
     courseList.append(fragment);
   }
@@ -126,24 +138,25 @@ function updateView() {
 function loadSnapshot() {
   if (
     !snapshot ||
-    !Array.isArray(snapshot.courses) ||
     !Array.isArray(snapshot.companies) ||
     !Array.isArray(snapshot.sites)
   ) {
     throw new Error("Le jeu de données statique de la carte est introuvable.");
   }
 
-  for (const course of snapshot.courses) {
+  const catalog = window.TrainingCatalog.load();
+  for (const course of catalog.offers) {
     courses.set(course.id, course);
     const marker = map.addMarker({
       coordinates: course.coordinates,
-      title: course.title,
+      title: course.name,
       details: [
         course.institution,
         [course.city, course.region].filter(Boolean).join(" · "),
+        [course.domain, course.modality].filter(Boolean).join(" · "),
       ],
-      href: course.url,
-      linkLabel: "Voir la formation sur Parcoursup ↗",
+      href: window.TrainingCatalog.safeUrl(course.url) ?? "",
+      linkLabel: "Voir la fiche de formation ↗",
       layer: "training",
       color: "#7554a8",
       radius: 6,
@@ -200,14 +213,30 @@ function loadSnapshot() {
     }
   }
 
-  courseCount.textContent = courses.size.toLocaleString("fr-FR");
-  courseCaption.textContent = "Parcoursup 2025 · sélection par intitulés";
+  domainFilter = window.TrainingCatalog.createDomainFilter(
+    document.querySelector("#course-domain-filter"),
+    catalog.offers,
+    () => {
+      listLimit = LIST_PAGE_SIZE;
+      updateView();
+    },
+  );
+  courseCount.textContent = catalog.total.toLocaleString("fr-FR");
+  courseCaption.textContent =
+    `dont ${courseMarkers.size.toLocaleString("fr-FR")} situées sur la carte · catalogue multi-sources`;
   companyCount.textContent = companyMarkers.size.toLocaleString("fr-FR");
   siteCount.textContent = siteMarkers.size.toLocaleString("fr-FR");
+  document.querySelector("#company-caption").textContent =
+    `${snapshot.companies.length.toLocaleString("fr-FR")} entreprises, dont ${companyMarkers.size.toLocaleString("fr-FR")} situées sur la carte`;
+  document.querySelector("#site-caption").textContent =
+    `${snapshot.sites.length.toLocaleString("fr-FR")} sites, dont ${siteMarkers.size.toLocaleString("fr-FR")} situés sur la carte`;
   updateView();
 }
 
-courseSearch.addEventListener("input", updateView);
+courseSearch.addEventListener("input", () => {
+  listLimit = LIST_PAGE_SIZE;
+  updateView();
+});
 showTrainingInput.addEventListener("change", updateView);
 showCompaniesInput.addEventListener("change", updateView);
 showSitesInput.addEventListener("change", updateView);

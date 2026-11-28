@@ -174,10 +174,13 @@ function updateView() {
       ).length
     : 0;
   siteCount.textContent = sites.size.toLocaleString("fr-FR");
-  const shownPoints = visibleCompanyMarkers + visibleSites;
-  mapResultCount.textContent = `${shownPoints.toLocaleString("fr-FR")} ${
-    shownPoints > 1 ? "points affichés" : "point affiché"
-  }`;
+  mapResultCount.textContent = showSitesInput.checked
+    ? `${countLabel(visibleCompanyMarkers, "entreprise")} · ${countLabel(visibleSites, "site")}`
+    : countLabel(visibleCompanyMarkers, "entreprise");
+}
+
+function countLabel(count, noun) {
+  return `${count.toLocaleString("fr-FR")} ${noun}${count > 1 ? "s" : ""}`;
 }
 
 function loadSnapshot() {
@@ -258,7 +261,8 @@ function loadSnapshot() {
     ? new Date(snapshot.generatedAt).toLocaleDateString("fr-FR")
     : "date inconnue";
   loadedCount.textContent =
-    `${companies.size.toLocaleString("fr-FR")} entreprises · ${snapshot.sites.length.toLocaleString("fr-FR")} sites industriels · instantané ${snapshotDate}`;
+    `${companies.size.toLocaleString("fr-FR")} entreprises, dont ${companyMarkers.size.toLocaleString("fr-FR")} situées sur la carte · instantané ${snapshotDate}`;
+  loadedCount.dataset.located = companyMarkers.size.toLocaleString("fr-FR");
   updateView();
 }
 

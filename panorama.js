@@ -39,6 +39,8 @@ let visibleRecords = [];
 let listLimit = INITIAL_LIST_SIZE;
 let queryTimer = 0;
 let map;
+let catalog;
+let domainFilter;
 
 function isMetropolitanPoint(coordinates) {
   if (!Array.isArray(coordinates) || coordinates.length !== 2) return false;
@@ -59,10 +61,11 @@ function companyCoordinates(company) {
   return isMetropolitanPoint(point) ? point : null;
 }
 
-function makeRecord({ id, type, title, subtitle, coordinates, href, linkText, searchable }) {
+function makeRecord({ id, type, title, subtitle, coordinates, href, linkText, searchable, domain }) {
   const record = {
     id,
     type,
+    domain,
     title,
     subtitle,
     coordinates,
@@ -141,18 +144,19 @@ function addMapMarker(record) {
 }
 
 function addTrainingRecords() {
-  for (const course of data.courses) {
+  for (const offer of catalog.offers) {
     makeRecord({
-      id: `formation:${course.id}`,
+      id: `formation:${offer.id}`,
       type: "formation",
-      title: course.title,
-      subtitle: [course.institution, course.city, course.region]
+      domain: offer.domain,
+      title: offer.name,
+      subtitle: [offer.institution, offer.city, offer.domain]
         .filter(Boolean)
         .join(" · "),
-      coordinates: course.coordinates,
-      href: course.url,
-      linkText: "Voir sur Parcoursup ↗",
-      searchable: [course.title, course.institution, course.city, course.region].join(" "),
+      coordinates: offer.coordinates,
+      href: window.TrainingCatalog.safeUrl(offer.url),
+      linkText: "Voir la fiche de formation ↗",
+      searchable: window.TrainingCatalog.searchText(offer),
     });
   }
 }
@@ -289,9 +293,11 @@ function renderResults() {
 function updateMapAndResults() {
   const activeTypes = getActiveTypes();
   const query = searchInput.value.trim().toLocaleLowerCase("fr");
+  const domains = domainFilter.selected();
   visibleRecords = records.filter(
     (record) =>
       activeTypes.includes(record.type) &&
+      (record.type !== "formation" || domains.has(record.domain)) &&
       (!query || record.searchable.includes(query)),
   );
   listLimit = INITIAL_LIST_SIZE;
@@ -318,7 +324,6 @@ function updateMapAndResults() {
 function initialize() {
   if (
     !data ||
-    !Array.isArray(data.courses) ||
     !Array.isArray(data.companies) ||
     !Array.isArray(data.sites)
   ) {
@@ -368,17 +373,33 @@ function initialize() {
     );
   }
 
+  catalog = window.TrainingCatalog.load();
   addTrainingRecords();
   addCompanyRecords();
   addSiteRecords();
   for (const record of records) addMapMarker(record);
 
   document.querySelector("#stat-courses").textContent =
-    data.courses.length.toLocaleString("fr-FR");
+    catalog.total.toLocaleString("fr-FR");
   document.querySelector("#stat-companies").textContent =
     data.companies.length.toLocaleString("fr-FR");
   document.querySelector("#stat-sites").textContent =
     data.sites.length.toLocaleString("fr-FR");
+  for (const [type, id] of [
+    ["formation", "#stat-courses-located"],
+    ["entreprise", "#stat-companies-located"],
+    ["site", "#stat-sites-located"],
+  ]) {
+    document.querySelector(id).textContent = records
+      .filter((record) => record.type === type && record.marker)
+      .length.toLocaleString("fr-FR");
+  }
+
+  domainFilter = window.TrainingCatalog.createDomainFilter(
+    document.querySelector("#panorama-domain-filter"),
+    catalog.offers,
+    updateMapAndResults,
+  );
 
   for (const [, inputId] of Object.entries(LAYER_NAMES)) {
     document.getElementById(inputId).addEventListener("change", updateMapAndResults);

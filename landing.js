@@ -20,6 +20,8 @@
   const siteCount = document.getElementById("site-count")?.textContent.trim();
   if (companyCount) document.getElementById("landing-company-count").textContent = companyCount;
   if (siteCount) document.getElementById("landing-site-count").textContent = siteCount;
+  const locatedCount = document.getElementById("loaded-count")?.dataset.located;
+  if (locatedCount) document.getElementById("landing-located-count").textContent = locatedCount;
 
   const mapTop = () => appScreen.offsetTop;
   const onLanding = () => window.scrollY < mapTop() - 4;

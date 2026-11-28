@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css">
     <link rel="stylesheet" href="assets/leaflet/MarkerCluster.Default.css">
     <link rel="stylesheet" href="panorama.css">
+    <link rel="stylesheet" href="training-filters.css">
   </head>
   <body>
     <header class="topbar">
@@ -51,16 +52,19 @@
 
         <section class="panorama-stats" aria-label="Données cartographiées">
           <div class="panorama-stat">
-            <strong id="stat-courses">331</strong>
+            <strong id="stat-courses">2 435</strong>
             <span>formations</span>
+            <small>dont <b id="stat-courses-located">1 999</b> sur la carte</small>
           </div>
           <div class="panorama-stat">
             <strong id="stat-companies">789</strong>
             <span>entreprises</span>
+            <small>dont <b id="stat-companies-located">450</b> sur la carte</small>
           </div>
           <div class="panorama-stat">
             <strong id="stat-sites">604</strong>
             <span>sites</span>
+            <small>dont <b id="stat-sites-located">600</b> sur la carte</small>
           </div>
         </section>
 
@@ -81,7 +85,7 @@
             <span class="panorama-layer-icon course-icon" aria-hidden="true">F</span>
             <span class="panorama-layer-copy">
               <strong>Formations</strong>
-              <small>Parcoursup 2025</small>
+              <small>Catalogue multi-sources</small>
             </span>
             <input id="toggle-courses" type="checkbox" checked>
             <span class="panorama-checkbox" aria-hidden="true"></span>
@@ -107,6 +111,8 @@
             <span class="panorama-checkbox" aria-hidden="true"></span>
           </label>
         </section>
+
+        <div id="panorama-domain-filter" class="training-filter-slot"></div>
 
         <section class="panorama-results" aria-labelledby="results-title">
           <div class="section-title-row panorama-results-heading">
@@ -153,6 +159,8 @@
     </main>
 
     <script src="data/pharma-static-data.js" defer></script>
+    <script src="data/pharma-training-map.js" defer></script>
+    <script src="training-catalog.js" defer></script>
     <script src="assets/leaflet/leaflet.js" defer></script>
     <script src="assets/leaflet/leaflet.markercluster.js" defer></script>
     <script src="panorama.js" defer></script>
