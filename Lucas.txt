@@ -1,0 +1,146 @@
+================================================================================
+DOSSIER DE SYNTHÈSE — PROJET "PHARMA FRANCE" (SMART DATA MARKETING - M2 MAE)
+================================================================================
+Cours : Smart Data Marketing (Vincent Favarin — mae.iae-mod.fr)
+Échéance : Samedi 5 décembre 2026 (50 % Site GitHub Pages / 50 % Oral)
+Dépôt GitHub : https://github.com/Shrek2556525562/market-MAE
+Site en ligne : https://shrek2556525562.github.io/market-MAE/
+
+
+--------------------------------------------------------------------------------
+1. IDENTITÉ DU PROJET & POSITIONNEMENT MARKETING
+--------------------------------------------------------------------------------
+* Concept : Plateforme d'intelligence territoriale et d'orientation dédiée à
+  l'industrie pharmaceutique en France.
+* Segmentation dès la page de garde (UX orientée usage - CM 4) :
+  - Espace recruteur : repérage des formations et viviers de compétences à
+    proximité des sites industriels.
+  - Espace étudiant / diplômé : exploration des métiers, des cursus et des
+    entreprises implantées sur le territoire.
+* Positionnement clair (hors job board) : affichage explicite que les offres
+  d'emploi ne sont pas publiées sur le site, positionnant l'outil comme une
+  aide à la décision et à l'orientation.
+* Preuve par la donnée : 789 entreprises recensées, 600 sites industriels
+  cartographiés en France métropolitaine, et transparence assumée sur les
+  sources publiques et leurs limites.
+
+
+--------------------------------------------------------------------------------
+2. TON PÉRIMÈTRE PERSONNEL & TES RÉALISATIONS TECHNIQUES
+--------------------------------------------------------------------------------
+(À défendre lors des 10 minutes de questions individuelles à l'oral)
+
+A. Gestion de version & déploiement (GitHub)
+* Travail sur la branche dédiée "data-formation-pharma" (commit a01801e).
+* Création et fusion de la Pull Request #18 ("Clarifier les espaces étudiant
+  et recruteur") dans la branche principale "main" (commit d96f3ff).
+* Vérification de la mise en production sur GitHub Pages (pages et scripts JS
+  actifs en HTTP 200).
+
+B. Ingénierie & croisement des données "Formations"
+* Constitution d'un inventaire national exploitable cartographiquement
+  (pharmaceutical_data_sources_fr.csv) en articulant 4 sources publiques :
+  1. Parcoursup 2025 : socle des formations initiales post-bac (BTS, BUT,
+     licences).
+  2. Onisep Idéo : complément d'inventaire sur les cursus de l'enseignement
+     supérieur.
+  3. RNCP (France Compétences) : structuration par certifications et
+     niveaux de qualification (masters, ingénieurs, spécialisations).
+  4. Répertoire SIES : récupération des coordonnées géographiques précises
+     des établissements et campus.
+* Structuration de l'offre en 5 grandes familles de métiers pharmaceutiques :
+  1. Production, laboratoire et contrôle qualité (Bac pro PIPAC, BTS Bioqualité,
+     BTS Biotechnologie, BTS Métiers de la chimie, BTS Pilotage des procédés,
+     BUT Chimie, BUT Génie biologique, BUT Génie chimique/procédés, etc.).
+  2. Pharmacie, recherche et développement (Diplôme d'État de docteur en
+     pharmacie, Masters sciences du médicament / pharmacologie / toxicologie,
+     écoles d'ingénieurs en chimie/biotech, doctorats).
+  3. Essais cliniques, réglementation et sécurité (Masters recherche clinique,
+     affaires réglementaires, pharmacovigilance, épidémiologie).
+  4. Industrie, maintenance et conditionnement (BTS CIRA, BTS Maintenance,
+     BUT Génie industriel et maintenance, BUT QLIO, BUT Packaging).
+  5. Fonctions transversales (Assurance qualité / BPF-GMP, Data /
+     bioinformatique, Marketing de la santé / accès au marché, Supply chain).
+
+C. UX, rigueur méthodologique & analyse géographique (PR #18)
+* Refonte de l'Espace étudiant / diplômé pour éviter toute confusion entre
+  l'intitulé d'un diplôme (cursus) et son lieu d'enseignement (établissement).
+* Ajout des sources et des dates de fraîcheur directement sur les fiches et
+  les cartes.
+* Contribution à l'analyse géographique reliant les viviers de formation et
+  les implantations industrielles (panorama.html, panorama.js, script Python
+  scripts/build-pharma-geographic-analysis.py).
+
+
+--------------------------------------------------------------------------------
+3. AUDIT DE CONFORMITÉ FACE AU BARÈME (MAE.IAE-MOD.FR)
+--------------------------------------------------------------------------------
+[VALIDÉ]
+* Déploiement public sur GitHub Pages et suivi rigoureux des sources dans le
+  dépôt (manifest.json, README.md, pharmaceutical_data_sources_analysis.md).
+* Valeur d'usage concrète (CM 4) grâce à la double entrée utilisateur et au
+  géocodage croisé entreprises / formations.
+* Conscience des limites méthodologiques (couverture post-bac de Parcoursup vs
+  formation continue / alternance).
+
+[LES 4 POINTS CRITIQUES À SÉCURISER AVANT SAMEDI 5 DÉCEMBRE]
+1. Format "Une page" et plafond des 2 500 mots :
+   Le site compte 10 pages HTML. Assurez-vous que la page principale d'analyse
+   (ex. panorama.html) synthétise en MOINS DE 2 500 MOTS les 6 rubriques du
+   barème (Marché + codes NAF, Données, Question posée, Résultats chiffrés,
+   Recommandation, Limites + Étude payante) et soit accessible dès l'accueil.
+2. Passer de "l'outil" à la "question marketing" et la "recommandation" :
+   Le barème évalue ce que la donnée apprend du marché. Affichez explicitement
+   votre question (ex. : "Le maillage territorial des formations menant à la
+   pharma est-il aligné avec la localisation des 600 sites industriels ?") et
+   la décision concrète qui en découle (ex. stratégie de partenariats écoles /
+   alternance pour les sites industriels éloignés des grands pôles universitaires).
+3. Lecture chiffrée sous chaque graphique :
+   Exigence explicite du barème : ajoutez 2 à 3 phrases de lecture chiffrée
+   juste en dessous de chaque carte ou graphique sur etudiant.html et
+   panorama.html (une carte interactive sans commentaire chiffré ne suffit pas).
+4. Angles morts & Étude payante à commander :
+   Complétez vos limites par la proposition d'une étude ad hoc payante :
+   l'open data recense l'offre de formation, mais pas les besoins réels en
+   recrutement par site ni les postes en tension. Recommandez une enquête
+   quantitative auprès des DRH de la branche (via un cabinet spécialisé ou les
+   données adhérents du Leem).
+
+
+--------------------------------------------------------------------------------
+4. LA PETITE TOUCHE DU COACH — TES MUNITIONS POUR L'ORAL DU 5 DÉCEMBRE
+--------------------------------------------------------------------------------
+Vincent Favarin insiste sur un point précis : "ce que la donnée autorise à
+affirmer, ce qu'elle suggère, et ce qu'elle interdit de dire". Voici comment
+briller sur ta partie :
+
+* Ce que ta donnée AUTORISE à affirmer :
+  La cartographie exacte de l'offre de formation initiale pertinente pour la
+  filière pharmaceutique sur le territoire français et sa proximité physique
+  avec les bassins industriels.
+
+* Ce que ta donnée SUGGÈRE :
+  Des zones de tension potentielles là où des sites de production sont
+  implantés loin des grands pôles universitaires et technologiques (ce qui
+  justifie l'usage de votre outil par les recruteurs pour élargir leur sourcing
+  aux filières connexes : maintenance, chimie, qualité).
+
+* Ce que ta donnée INTERDIT de dire (ta phrase clé pour l'oral !) :
+  "Nos données cartographient l'offre de formation, pas le flux réel de
+  diplômés recrutés par la pharma. Un titulaire d'un BUT Chimie, d'un BTS
+  Bioqualité ou d'un diplôme d'ingénieur en procédés peut tout aussi bien
+  rejoindre la cosmétique, l'agroalimentaire ou la chimie fine. C'est
+  précisément pour mesurer ce taux de captation réel qu'une étude payante
+  auprès des employeurs serait indispensable."
+
+* Checklist express avant samedi :
+  [ ] Vérifier que le dépôt GitHub est bien en mode PUBLIC.
+  [ ] Vérifier que manifest.json / README.md indiquent bien l'URL + la date
+      d'extraction de chaque source + l'origine du code cartographique repris.
+  [ ] Relire les légendes chiffrées sous tes cartes/graphiques (etudiant.html
+      et panorama.html).
+  [ ] Chronométrer ton passage oral (4 à 5 minutes max pour ta partie sur les
+      20 minutes du groupe) sans lire l'écran.
+
+Bon courage pour la dernière ligne droite et pour la soutenance de samedi !
+================================================================================
