@@ -1,0 +1,307 @@
+PHARMA FRANCE — NOTE DE BRAINSTORM
+28 novembre 2026 · Noémie
+
+
+================================================================
+1. LE PROJET EN UNE PHRASE
+================================================================
+
+Pharma France aide le RH d'un site pharmaceutique à repérer où se forment,
+près de son site, les profils qu'il doit recruter, à partir des seules
+données publiques.
+
+- Utilisateur : le ou la responsable RH d'un site de production pharma
+  (choix de l'équipe).
+- Sa question : « Où se forment, près de mon site, les techniciens,
+  ingénieurs et alternants dont j'ai besoin ? »
+- Proposition de valeur (gabarit du CM 3) : pour les RH des sites pharma qui
+  doivent recruter un technicien, un ingénieur ou un alternant, Pharma France
+  montre les formations utiles à proximité de chaque site, par niveau de
+  sortie, contrairement à une annonce publiée à l'aveugle sur un job board.
+- Slogan : « Le recrutement labo-rieux a enfin son anti-doute. »
+- Fil rouge du cours : avant de payer une étude, qu'est-ce que la donnée
+  ouverte permet déjà de savoir ? Pour notre RH, beaucoup sur l'offre de
+  formation, rien encore sur les candidats eux-mêmes.
+
+
+================================================================
+2. CE QUI EST SOLIDE
+================================================================
+
+Le projet a une vraie question, des données propres et un site soigné : la
+base est bonne, il reste surtout à « faire parler » la donnée.
+
+- Une question utile et concrète. Les labos peinent à recruter des
+  techniciens et des alternants ; partir du site du RH est un angle clair.
+- Une base entreprises propre. 789 entreprises actives (230 en NAF 21.10Z,
+  559 en 21.20Z) et 604 sites industriels géolocalisés, issus de Sirene,
+  avec date d'instantané (18/10/2026).
+- Une liste de formations riche. La liste commune de Lucas réunit environ
+  1 400 formations : Parcoursup, La Bonne Alternance, Campus France,
+  InterCarif-Oref, Mon Compte Formation.
+- Deux espaces orientés usage. L'espace recruteur part d'un métier et d'une
+  zone (rayon autour d'un site, export CSV) ; l'espace étudiant part d'un
+  métier et d'un secteur.
+- Des données intégrées aux pages. Aucun chargement d'API à l'ouverture : le
+  site s'affiche même hors ligne, Leaflet est copié dans le dépôt.
+- Une identité qui se retient. Logo, slogan « labo-rieux / anti-doute »,
+  clins d'œil « Carte délivrée sans ordonnance ».
+- Des limites déjà écrites. Les espaces recruteur et étudiant disent
+  clairement ce qu'ils ne savent pas (pas d'offres, rapprochements
+  indicatifs) : c'est exactement l'esprit du cours.
+- Un vrai travail d'équipe visible sur GitHub. Branches, pull requests,
+  fusions : l'historique montre qui a fait quoi.
+
+
+================================================================
+3. CE QUI EST FRAGILE
+================================================================
+
+Le site montre beaucoup, mais il ne conclut pas encore : c'est le principal
+risque, car la note porte sur ce que la donnée apprend du marché, pas sur la
+technique.
+
+Constats sur le dépôt au 28/11 :
+
+- Trois listes de formations différentes
+  Question du jury : « Combien de formations utiles, au juste ? »
+  Constat : 331 sur Panorama et Formations, environ 1 400 dans la liste
+  commune, 1 999 points sur Domaines scientifiques (2 435 lignes).
+
+- Formations peu pertinentes
+  Question du jury : « En quoi un PASS sert un labo ? »
+  Constat : sur les 331 du Panorama, 230 sont des PASS / LAS (70 %).
+
+- Pas de résultat tranché
+  Question du jury : « Qu'avez-vous trouvé ? »
+  Constat : aucune hypothèse testée sur main ; khi2_analyse.py existe mais
+  n'est pas exploité.
+
+- Rien de classé affirmé / suggéré / interdit
+  Attendu explicite du CM 4. Constat : absent du site.
+
+- Pas de recommandation au RH
+  Question du jury : « Alors, que doit faire le RH ? » Constat : absente.
+
+- Pas d'étude à payer chiffrée
+  Attendu explicite de l'évaluation. Constat : absente.
+
+- Page Sources dépassée
+  Question du jury : « D'où viennent les formations ? »
+  Constat : elle décrit 11 sources sur le médicament, pas celles des
+  formations ; scores de qualité inventés.
+
+- Trop de pages
+  Le rendu noté est une seule page de 2 500 mots maximum.
+  Constat : 10 pages HTML, dont 4 cartes de formations.
+
+- Périmètre flou
+  Question du jury : « France ou métropole ? »
+  Constat : outre-mer inclus ici, exclu là ; 450 ou 456 sièges selon les
+  pages.
+
+- Pas de preuve d'usage
+  Relevé d'audience demandé au CM 3 à chaque séance.
+  Constat : pas de mesure d'audience ni de modèle d'issue dans le dépôt ;
+  relevés étoiles / Traffic à vérifier.
+
+La page viviers (sites isolés, vivier à 50 km par niveau) n'est pas sur
+main : c'est pourtant celle qui répond le plus directement à la question du
+RH.
+
+
+================================================================
+4. CE QUE DISENT LES DONNÉES
+================================================================
+
+Le résultat le plus fort aujourd'hui : 20 sites pharma sur 604 (3 %) n'ont
+aucune formation utile à moins de 50 km, et 73 n'ont aucun BTS utile à
+proximité. Chiffres de la page viviers (Parcoursup 2025, SIES 2024-25,
+Sirene 18/10/2026), à recalculer sur la liste commune avant l'oral.
+
+Résultats et statut :
+
+- Places en 1re année dans les formations utiles (Parcoursup 2025)
+  35 739 places, 538 formations — AFFIRMÉ : c'est un comptage.
+
+- Étudiants inscrits en 2024-25 (SIES)
+  32 654 en pharmacie, 23 366 en chimie, 102 326 en sciences de la vie
+  — AFFIRMÉ.
+
+- Sites sans formation utile à moins de 50 km
+  20 sur 604 (3 %), par ex. Sisteron, Cahors, Coutances
+  — AFFIRMÉ, à vol d'oiseau.
+
+- Sites sans BTS utile à moins de 50 km
+  73 sur 604 — AFFIRMÉ.
+
+- Vivier médian d'un site
+  1 221 places à moins de 50 km — AFFIRMÉ.
+
+- Les sites isolés recrutent plus loin ou forment en alternance
+  — SUGGÉRÉ : plausible, non mesuré.
+
+- Un site proche d'une fac de pharmacie recrute plus facilement
+  — INTERDIT : on ne mesure aucun recrutement.
+
+- Il y a assez de diplômés pour les besoins des labos
+  — INTERDIT : ni besoins ni diplômés mesurés.
+
+Hypothèses prêtes à tester (avec taille d'effet, et correction de
+Bonferroni si on en teste plusieurs) :
+
+1. H1 : la présence d'un BTS proche dépend-elle du type de site (21.10Z
+   substances actives / 21.20Z médicaments) ? Khi², V de Cramer.
+2. H2 : y a-t-il plus de sites pharma autour des universités avec une fac de
+   pharmacie ? Mann-Whitney.
+3. H3 : l'attractivité (vœux par place) diffère-t-elle entre BTS, BUT,
+   licence et école d'ingénieurs ? Kruskal-Wallis.
+4. H4 : une formation proche d'un labo est-elle plus demandée ?
+   Mann-Whitney, en contrôlant la taille de la ville.
+5. H5 : la part de candidates varie-t-elle selon le domaine (chimie,
+   biologie, qualité, procédés) ?
+6. H6 : les départements qui forment le plus ont-ils plus de sites pharma,
+   rapporté à la population ? Spearman (population INSEE à ajouter).
+
+
+================================================================
+5. CE QUE LA DONNÉE NE DIT PAS
+================================================================
+
+La donnée ouverte décrit l'offre de formation, mais ni les besoins des labos
+ni les candidats : c'est là qu'il faudrait payer une étude.
+
+Les trous de la donnée :
+
+- Une place n'est pas un diplômé. Abandons, réorientations, poursuites
+  d'études : on ne sait pas combien sortent réellement chaque année.
+- Un diplômé n'est pas un candidat. Beaucoup de licenciés en sciences de la
+  vie ne vont jamais dans l'industrie.
+- Le Bac+5 est mal couvert. Parcoursup ne voit ni les masters ni les écoles
+  recrutant après une prépa.
+- Les besoins des sites sont inconnus. Ni l'effectif salarié (pas encore
+  récupéré), ni les métiers en tension, ni les offres d'emploi.
+- La distance est à vol d'oiseau, pas un temps de trajet ; une université
+  est placée à son siège, pas à chaque campus.
+- Le périmètre NAF 21.10Z / 21.20Z oublie une partie de la chaîne :
+  sous-traitants, façonniers, dispositifs médicaux.
+
+L'étude qu'il faudrait payer :
+
+Une enquête auprès des RH des sites pharma : besoins de recrutement par
+métier et niveau sur 3 ans, postes difficiles à pourvoir, délais, écoles
+déjà sollicitées. En complément, un suivi de cohortes de diplômés vers
+l'industrie pharmaceutique.
+
+Coût à chiffrer avant l'oral : demander un ordre de prix à un institut
+d'études ou à l'enseignant, et le rapporter au nombre de sites à interroger
+(604, ou un échantillon).
+
+
+================================================================
+6. CHANTIERS AVANT LE 5 DÉCEMBRE
+================================================================
+
+En une semaine, mieux vaut consolider et conclure que construire de
+nouvelles pages ; les pages « dépôt d'offres / profils » peuvent devenir une
+perspective à l'oral.
+
+[ ] Une seule liste de formations partout, avec un même chiffre affiché sur
+    toutes les pages (PASS / LAS masqués ou séparés).
+[ ] Tester 2 hypothèses (H1 et H2 en priorité) : tableau, p-value, taille
+    d'effet, phrase de lecture.
+[ ] Classer chaque résultat en affirmé / suggéré / interdit, sur le site et
+    dans le diaporama.
+[ ] Écrire la recommandation au RH en 3 phrases.
+[ ] Chiffrer l'étude à payer.
+[ ] Réécrire la page Sources avec les sources réellement utilisées
+    (producteur, date, unité, clé, effectif, limite) ; retirer les scores
+    inventés.
+[ ] Assembler la page de rendu (2 500 mots maximum) : marché et NAF, données
+    et question, résultats avec lecture chiffrée sous chaque graphique,
+    recommandation, ce que la donnée ne dit pas.
+[ ] Fixer un périmètre (métropole ou France entière) et l'écrire partout.
+[ ] Relever l'audience du dépôt (étoiles, forks, issues, onglet Traffic) et
+    les retours de testeurs, pour l'oral.
+[ ] Intégrer la page viviers ou son résultat dans l'espace recruteur.
+[ ] Vérifier la date limite de rendu du site, annoncée au CM 5.
+
+
+================================================================
+7. IDÉES POUR L'ORAL
+================================================================
+
+L'oral dure 15 minutes (10 de présentation, 5 de questions), ce n'est pas
+une lecture du site, et chacun répond sur sa propre partie : la trame suit
+l'histoire du RH, chaque bloc a un « propriétaire ».
+
+Trame proposée :
+
+1. Le problème — 1 min 30
+   Le RH d'un site pharma, sa question, le slogan.
+   Qui : ouverture à choisir.
+
+2. Les données — 2 min
+   Sources, périmètre, ce qui est primaire ou secondaire, jointures.
+   Qui : Lucas (liste des formations).
+
+3. Ce qu'on trouve — 3 min
+   Cartes, sites isolés, tests d'hypothèses, affirmé / suggéré / interdit.
+   Qui : Nate (analyse) et Eloise (panorama, domaines).
+
+4. L'outil — 2 min
+   Démo rapide : espace recruteur, un site, son vivier.
+   Qui : Lucas ou Noémie.
+
+5. Limites et décision — 1 min 30
+   Ce que la donnée ne dit pas, l'étude chiffrée, la recommandation au RH.
+   Qui : Noémie.
+
+Répartition proposée d'après l'historique GitHub ; à corriger par l'équipe.
+
+Accroches possibles :
+
+- Ouverture : « Vous êtes RH à Sisteron. Il vous faut un technicien
+  qualité. Il n'y a aucune formation utile à moins de 50 km. Vous faites
+  comment ? »
+- Sur les sources : « Nos chiffres ne sont pas des placebos : chacun a sa
+  source et sa date. »
+- Sur les limites : une diapo « Notice » avec indications,
+  contre-indications et effets secondaires, pour affirmé / interdit /
+  limites.
+- Clôture : « Le recrutement labo-rieux a enfin son anti-doute. »
+
+À préparer : une réponse courte aux questions probables (pourquoi 50 km ?
+pourquoi ces formations ? pourquoi pas les offres d'emploi ? combien
+coûterait l'étude ?).
+
+
+================================================================
+8. QUESTIONS OUVERTES ET IDÉES DE L'ÉQUIPE
+================================================================
+
+Ces questions conditionnent le diaporama : à trancher ensemble avant de le
+construire.
+
+[ ] Utilisateur principal : le RH seul, ou le RH avec l'espace étudiant
+    présenté comme extension ?
+[ ] Quelle liste de formations fait foi, et quel chiffre annonce-t-on ?
+[ ] Périmètre : métropole ou France entière ?
+[ ] Quel rayon par défaut (25, 50 km) et pourquoi ?
+[ ] Quelles hypothèses teste-t-on, et qui s'en charge ?
+[ ] Quelle recommandation concrète pour le RH ?
+[ ] Les pages dépôt d'offres / profils : à construire, ou seulement à
+    présenter comme perspective ?
+[ ] Qui présente quoi, et qui ouvre et clôt l'oral ?
+
+Idées de Lucas :
+-
+
+Idées d'Eloise :
+-
+
+Idées de Nate :
+-
+
+Idées de Noémie :
+-
