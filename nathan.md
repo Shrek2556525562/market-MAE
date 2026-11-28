@@ -1,0 +1,23 @@
+Le projet a été réalisé à quatre dans le cadre du cours de Marketing digital. Le diaporama sera présenté aux collègues de la classe. Nous avons travaillé en parallèle avec Copilot ; le travail en équipe nous a permis d’avancer et les autres membres ont aussi appris de cette expérience.
+
+La consigne était de choisir un problème à résoudre à partir de données ouvertes et de l’intelligence artificielle. Nous nous sommes assez vite orientés vers le domaine pharmaceutique, sans commencer par vérifier quelles données étaient disponibles. Nous avons eu de la chance de trouver une offre de données suffisamment riche. Avec le recul, nous avons construit une réponse à une problématique qui n’avait pas réellement été validée et qui n’existe peut-être pas telle quelle.
+
+L’idée était de rapprocher deux besoins supposés : les entreprises pharmaceutiques pourraient repérer des viviers de formation, et les étudiants pourraient regarder où se trouvent les formations par rapport aux entreprises afin de faciliter leur recherche de stage. Nous n’avons pas interrogé d’étudiants ni d’entreprises pour vérifier ces besoins ; nous sommes partis au feeling.
+
+Le résultat est un catalogue cartographique qui permet de visualiser la répartition des formations et des entreprises du médicament et de la pharmacie. On y trouve notamment des formations, des entreprises, des sièges sociaux et des sites industriels. Les utilisateurs peuvent rechercher et filtrer, entre autres, par région, département, domaine, spécialité, source d’information et métier. Les deux parcours ont à peu près les mêmes filtres. La carte permet de comparer les informations, mais elle ne met pas directement en relation une formation et une entreprise et ne propose pas de rapprochement automatique.
+
+Nous avons rassemblé de nombreuses sources que nous pensions publiques et sous licence ouverte, mais nous n’avons pas vérifié systématiquement les licences. Nous avons téléchargé et transformé les données pour les conserver localement et éviter de les recharger à chaque consultation, dans le but d’améliorer la rapidité et les performances. La collecte elle-même a été rapide. Le travail a surtout porté sur le cadrage de ce que nous voulions faire, l’harmonisation des formats, les cartes et les différentes pages.
+
+Nous avons essayé d’utiliser le khi carré et l’analyse en composantes principales pour repérer les colonnes susceptibles d’être intéressantes. Nous n’avons pas obtenu de résultat exploitable ou de conclusion statistique marquante.
+
+La partie UX n’a pas été approfondie. Un audit UX demandé à Copilot a signalé que les parcours étudiant et professionnel n’étaient pas suffisamment clairs. Nous avons alors arrangé la page d’accueil pour mieux distinguer ces parcours. Nous n’avons pas eu le temps de faire un audit ergonomique plus poussé ni de mettre en place un test A/B, qui nous paraissait demander beaucoup de temps et de préparation.
+
+Un audit réalisé avec Copilot a aussi relevé plusieurs risques ou points à vérifier. Ces éléments sont des constats rapportés par l’audit et ne constituent pas une analyse juridique indépendante ni la confirmation que chaque texte cité s’applique au projet.
+
+Concernant les informations et la vie privée, le site n’a pas de mentions légales. Il n’y a pas de dispositif de consentement préalable pour le service tiers de cartographie IGN. Il n’y a pas de politique relative aux cookies ; nous utilisons le stockage local du navigateur. Les exports bruts contiennent des adresses e-mail et des numéros de téléphone. Nous ne les utilisons pas dans la carte, mais ils sont encore présents dans le dépôt GitHub public. Un prétraitement pourrait supprimer ces informations personnelles inutiles avant l’intégration des données.
+
+Les licences des sources n’ont pas été recensées ni vérifiées systématiquement. L’audit a également soulevé la question d’une notice d’information relative au Data Act ; le besoin et les obligations applicables restent à vérifier.
+
+Une autre question concerne les données d’entrepreneurs individuels : le nom d’une personne peut être utilisé comme nom d’entreprise. Les noms et prénoms de formateurs ou de certificateurs indépendants apparaissent également dans certaines données. Il faut distinguer les informations relatives à une personne morale de celles qui identifient une personne physique. L’audit a évoqué le RGPD, la diffusion de données publiques et l’AI Act, mais l’applicabilité de ces règles et les obligations correspondantes n’ont pas été vérifiées juridiquement.
+
+Dans le cadre de ce projet étudiant, nous ne prévoyons pas de corriger ces points ; nous voulons les signaler comme limites et risques identifiés. Le dépôt doit être supprimé prochainement, après l’obtention de la note.
