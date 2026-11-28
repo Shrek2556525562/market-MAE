@@ -11,6 +11,7 @@
     <title>Formations &amp; forums pharma — Pharma France</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="formations.css">
+    <link rel="stylesheet" href="navigation.css">
     <link rel="stylesheet" href="training-filters.css">
   </head>
   <body>
@@ -21,16 +22,23 @@
         </span>
         <span class="brand-name">pharma<span>france</span></span>
       </a>
-      <nav class="site-navigation ecosystem-nav" aria-label="Navigation principale">
+      <nav class="site-navigation" aria-label="Navigation principale">
         <a href="panorama.html">Panorama</a>
-        <a href="index.html">Entreprises</a>
-        <a href="formations.html" aria-current="page">Formations</a>
-        <a href="recruteur.html">Recruteur</a>
+        <a href="domaines-sciences-vivant.html">Domaines scientifiques</a>
+        <a href="recruteur.html">Espace recruteur</a>
         <details class="nav-menu">
+          <summary>Espace étudiant / diplômé <span class="nav-menu-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="nav-menu-panel">
+            <a href="etudiant.html#entreprises">Trouver une entreprise</a>
+            <a href="etudiant.html#formations">Trouver une formation</a>
+          </div>
+        </details>
+        <details class="nav-menu nav-menu-current">
           <summary>Cartes <span class="nav-menu-chevron" aria-hidden="true">⌄</span></summary>
           <div class="nav-menu-panel">
             <a href="carte-formations.html">Carte complète</a>
-            <a href="domaines-sciences-vivant.html">Domaines scientifiques</a>
+            <a href="index.html">Entreprises</a>
+            <a href="formations.html" aria-current="page">Formations</a>
             <a href="repartition.html">Répartition</a>
             <a href="carte-repartition.html">Carte comparative</a>
           </div>
@@ -43,14 +51,14 @@
       <aside class="sidebar ecosystem-sidebar" aria-label="Explorateur des formations">
         <div class="sidebar-heading">
           <p class="eyebrow">Formation &amp; orientation</p>
-          <h1>Où se former<br>et rencontrer<br>la pharma&nbsp;?</h1>
+          <h1>Où suivre un cursus<br>et découvrir<br>la pharma&nbsp;?</h1>
           <p class="intro">Formations ciblées, entreprises et sites pharmaceutiques sur une carte.</p>
         </div>
 
         <section class="stats-card">
           <div>
             <p class="stat-label">Formations au catalogue</p>
-            <strong id="course-count" class="stat-number">2 435</strong>
+            <strong id="course-count" class="stat-number">—</strong>
           </div>
           <span class="stat-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
@@ -76,35 +84,35 @@
             <input id="show-training" type="checkbox" checked>
             <span class="filter-swatch swatch-training" aria-hidden="true"></span>
             <span class="filter-copy">
-              <strong>Formations pharma &amp; sciences du vivant</strong>
+              <strong>Lieux de formation pharma &amp; sciences du vivant</strong>
               <small>Catalogue multi-sources</small>
             </span>
-            <span id="visible-course-count" class="filter-count">1 999</span>
+            <span id="visible-course-count" class="filter-count">—</span>
           </label>
           <label class="filter-option">
             <input id="show-companies" type="checkbox">
             <span class="filter-swatch swatch-api" aria-hidden="true"></span>
             <span class="filter-copy">
-              <strong>Entreprises pharmaceutiques</strong>
-              <small id="company-caption">789 entreprises, dont 450 situées sur la carte</small>
+              <strong>Sièges sociaux affichés</strong>
+              <small id="company-caption">— entreprises, dont — situées sur la carte</small>
             </span>
-            <span id="company-count" class="filter-count">450</span>
+            <span id="company-count" class="filter-count">—</span>
           </label>
           <label class="filter-option">
             <input id="show-sites" type="checkbox">
             <span class="filter-swatch swatch-sites" aria-hidden="true"></span>
             <span class="filter-copy">
-              <strong>Sites industriels</strong>
-              <small id="site-caption">604 sites, dont 600 situés sur la carte</small>
+              <strong>Sites industriels affichés</strong>
+              <small id="site-caption">— sites, dont — situés sur la carte</small>
             </span>
-            <span id="site-count" class="filter-count">600</span>
+            <span id="site-count" class="filter-count">—</span>
           </label>
         </section>
 
         <section class="company-section" aria-labelledby="course-title">
           <div class="section-title-row">
-            <h2 id="course-title">Formations repérées</h2>
-            <span id="visible-count" class="result-count">1 999</span>
+            <h2 id="course-title">Cursus et établissements</h2>
+            <span id="visible-count" class="result-count">—</span>
           </div>
           <div id="course-list" class="company-list" aria-live="polite">
             <div class="list-state">Données disponibles hors ligne.</div>
@@ -133,7 +141,7 @@
         <div class="map-heading">
           <span class="map-heading-label">France métropolitaine</span>
           <span class="map-heading-divider" aria-hidden="true"></span>
-          <span id="map-result-count">1 999 points affichés</span>
+          <span id="map-result-count">Chargement des données…</span>
         </div>
         <div class="map-controls">
           <button id="zoom-france" class="map-control map-control-wide" type="button">
@@ -150,8 +158,8 @@
         <div class="map-note">
           <span class="note-icon" aria-hidden="true">i</span>
           <span class="map-legend">
-            <span><i class="legend-dot training-key" aria-hidden="true"></i>Formations</span>
-            <span><i class="legend-dot company-key" aria-hidden="true"></i>Entreprises</span>
+            <span><i class="legend-dot training-key" aria-hidden="true"></i>Lieux de formation</span>
+            <span><i class="legend-dot company-key" aria-hidden="true"></i>Sièges sociaux</span>
             <span><i class="legend-dot site-key" aria-hidden="true"></i>Sites industriels</span>
             <small>Cliquez sur un point pour la fiche.</small>
           </span>

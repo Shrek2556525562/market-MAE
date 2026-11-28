@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css">
     <link rel="stylesheet" href="assets/leaflet/MarkerCluster.Default.css">
     <link rel="stylesheet" href="panorama.css">
+    <link rel="stylesheet" href="navigation.css">
     <link rel="stylesheet" href="training-filters.css">
   </head>
   <body>
@@ -24,16 +25,23 @@
         </span>
         <span class="brand-name">pharma<span>france</span></span>
       </a>
-      <nav class="site-navigation panorama-navigation" aria-label="Navigation principale">
+      <nav class="site-navigation" aria-label="Navigation principale">
         <a href="panorama.html" aria-current="page">Panorama</a>
-        <a href="index.html">Entreprises</a>
-        <a href="formations.html">Formations</a>
-        <a href="recruteur.html">Recruteur</a>
+        <a href="domaines-sciences-vivant.html">Domaines scientifiques</a>
+        <a href="recruteur.html">Espace recruteur</a>
+        <details class="nav-menu">
+          <summary>Espace étudiant / diplômé <span class="nav-menu-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="nav-menu-panel">
+            <a href="etudiant.html#entreprises">Trouver une entreprise</a>
+            <a href="etudiant.html#formations">Trouver une formation</a>
+          </div>
+        </details>
         <details class="nav-menu">
           <summary>Cartes <span class="nav-menu-chevron" aria-hidden="true">⌄</span></summary>
           <div class="nav-menu-panel">
             <a href="carte-formations.html">Carte complète</a>
-            <a href="domaines-sciences-vivant.html">Domaines scientifiques</a>
+            <a href="index.html">Entreprises</a>
+            <a href="formations.html">Formations</a>
             <a href="repartition.html">Répartition</a>
             <a href="carte-repartition.html">Carte comparative</a>
           </div>
@@ -52,19 +60,19 @@
 
         <section class="panorama-stats" aria-label="Données cartographiées">
           <div class="panorama-stat">
-            <strong id="stat-courses">2 435</strong>
+            <strong id="stat-courses">—</strong>
             <span>formations</span>
-            <small>dont <b id="stat-courses-located">1 999</b> sur la carte</small>
+            <small>dont <b id="stat-courses-located">—</b> sur la carte</small>
           </div>
           <div class="panorama-stat">
-            <strong id="stat-companies">789</strong>
-            <span>entreprises</span>
-            <small>dont <b id="stat-companies-located">450</b> sur la carte</small>
+            <strong id="stat-companies">—</strong>
+            <span>entreprises recensées</span>
+            <small>dont <b id="stat-companies-located">—</b> sur la carte</small>
           </div>
           <div class="panorama-stat">
-            <strong id="stat-sites">604</strong>
-            <span>sites</span>
-            <small>dont <b id="stat-sites-located">600</b> sur la carte</small>
+            <strong id="stat-sites">—</strong>
+            <span>sites industriels recensés</span>
+            <small>dont <b id="stat-sites-located">—</b> sur la carte</small>
           </div>
         </section>
 
@@ -149,9 +157,9 @@
           Recentrer
         </button>
         <div class="panorama-legend" aria-label="Légende">
-          <span><i class="legend-dot training-key" aria-hidden="true"></i>Formations</span>
-          <span><i class="legend-dot company-key" aria-hidden="true"></i>Entreprises</span>
-          <span><i class="legend-dot site-key" aria-hidden="true"></i>Sites</span>
+          <span><i class="legend-dot training-key" aria-hidden="true"></i>Lieux de formation</span>
+          <span><i class="legend-dot company-key" aria-hidden="true"></i>Sièges sociaux</span>
+          <span><i class="legend-dot site-key" aria-hidden="true"></i>Sites industriels</span>
           <small>Fond IGN (en ligne) · données locales</small>
         </div>
         <div id="panorama-error" class="map-error" role="alert" hidden></div>

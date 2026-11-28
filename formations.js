@@ -145,15 +145,20 @@ function loadSnapshot() {
   }
 
   const catalog = window.TrainingCatalog.load();
+  const catalogDate = catalog.generatedAt
+    ? new Date(catalog.generatedAt).toLocaleDateString("fr-FR")
+    : "date non renseignée";
   for (const course of catalog.offers) {
     courses.set(course.id, course);
     const marker = map.addMarker({
       coordinates: course.coordinates,
       title: course.name,
       details: [
-        course.institution,
+        "Cursus",
+        `Lieu de formation · ${course.institution || "établissement non renseigné"}`,
         [course.city, course.region].filter(Boolean).join(" · "),
         [course.domain, course.modality].filter(Boolean).join(" · "),
+        `Source · mise à jour : ${course.source || "catalogue multi-sources"} · ${catalogDate}`,
       ],
       href: window.TrainingCatalog.safeUrl(course.url) ?? "",
       linkLabel: "Voir la fiche de formation ↗",
@@ -170,6 +175,7 @@ function loadSnapshot() {
       coordinates: company.siege?.coordonnees,
       title: company.nom_complet,
       details: [
+        "Siège social",
         [company.siege?.libelle_commune, company.siege?.code_postal]
           .filter(Boolean)
           .join(" · "),
@@ -195,7 +201,7 @@ function loadSnapshot() {
       coordinates: site.coordinates,
       title: site.companyName,
       details: [
-        "Établissement industriel",
+        "Site industriel",
         [site.etablissement.adresse, site.etablissement.libelle_commune]
           .filter(Boolean)
           .join(" · "),
@@ -223,7 +229,7 @@ function loadSnapshot() {
   );
   courseCount.textContent = catalog.total.toLocaleString("fr-FR");
   courseCaption.textContent =
-    `dont ${courseMarkers.size.toLocaleString("fr-FR")} situées sur la carte · catalogue multi-sources`;
+    `dont ${courseMarkers.size.toLocaleString("fr-FR")} situées sur la carte · catalogue multi-sources du ${catalogDate}`;
   companyCount.textContent = companyMarkers.size.toLocaleString("fr-FR");
   siteCount.textContent = siteMarkers.size.toLocaleString("fr-FR");
   document.querySelector("#company-caption").textContent =

@@ -144,13 +144,22 @@ function addMapMarker(record) {
 }
 
 function addTrainingRecords() {
+  const trainingDate = catalog.generatedAt
+    ? new Date(catalog.generatedAt).toLocaleDateString("fr-FR")
+    : "date non renseignée";
   for (const offer of catalog.offers) {
     makeRecord({
       id: `formation:${offer.id}`,
       type: "formation",
       domain: offer.domain,
       title: offer.name,
-      subtitle: [offer.institution, offer.city, offer.domain]
+      subtitle: [
+        "Lieu de formation",
+        offer.institution,
+        offer.city,
+        offer.domain,
+        `Source · mise à jour : ${offer.source || "catalogue multi-sources"} · ${trainingDate}`,
+      ]
         .filter(Boolean)
         .join(" · "),
       coordinates: offer.coordinates,
@@ -168,6 +177,7 @@ function addCompanyRecords() {
       type: "entreprise",
       title: company.nom_complet,
       subtitle: [
+        "Siège social",
         company.siege?.libelle_commune,
         company.siege?.code_postal,
         company.activityCodes?.join(" · "),
@@ -197,6 +207,7 @@ function addSiteRecords() {
       type: "site",
       title: site.companyName,
       subtitle: [
+        "Site industriel",
         site.etablissement?.libelle_commune,
         site.etablissement?.adresse,
         site.etablissement?.activite_principale,
